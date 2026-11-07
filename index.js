@@ -1100,7 +1100,7 @@ export async function apply(ctx, config = {}) {
   }
 
   // 4) 定时任务
-  stopJobs = startJobs({ getConfig: loadConfig, getBot: () => botRef, diagRef: diag, logger, llmRef })
+  stopJobs = startJobs({ getConfig: loadConfig, getBot: () => botRef, diagRef: diag, logger, llmRef: () => llmRef })
   ctx.effect?.(() => () => { try { stopJobs?.() } catch { /* ignore */ } }, 'qqbot-refine: jobs')
   // 每日画像归纳：本地统计每次都跑；开了 profile.llmInduce 再顺带跑一次语义归纳
   {
