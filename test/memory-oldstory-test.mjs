@@ -24,6 +24,7 @@ const first = M.oldStory(PK, { now })
 T('取到隔天的旧事', !!first && first.text.includes('爬山'), first && first.text)
 T('不会取今天的新事', !first || !first.text.includes('新鲜事'), first && first.text)
 T('置信不够的不提', !first || !first.text.includes('猜测'), first && first.text)
+T('每天只提一件：第二件同一天不给', M.oldStory(PK, { now: now + 60000 }) === null)
 T('同一件事三小时内不重复提', M.oldStory(PK, { now: now + 3600000 }) === null)
 T('隔满三天才能再提同一件', !!M.oldStory(PK, { now: now + 4 * day }))
 
