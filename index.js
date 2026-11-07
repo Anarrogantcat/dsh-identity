@@ -27,6 +27,7 @@ import { resolveRoute, withRoute } from './lib/llmroute.js'
 import { dataPointer, STORE_DIR as DATA_DIR } from './lib/config.js'
 import { memoryCard, listMemory, forgetMemory, pinMemory, prunePeer, takePendingRecall, recall, memoryStats } from './lib/memory.js'
 import { memoryBrief } from './lib/speech.js'
+import { takeWiki } from './lib/wikihook.js'
 import { sessionIdOfContext, scaleBlock, effectiveScale } from './lib/persona.js'
 import { resolveSession, listChannels } from './lib/channel.js'
 import './lib/channel-qq.js'
@@ -194,6 +195,10 @@ export function memorySectionText(context) {
       const hits = recall(key, q, cfg, cfg.memory.recallTop ?? 5)
       if (hits.length) card += `\n\n# 补充回忆（关键词：${q}）\n` + hits.map((h) => `- [${String(h.at).slice(0, 10)}] ${h.text}`).join('\n')
     }
+    try {
+      const w = takeWiki(key)
+      if (w && w.text) bits.push('刚查的 wiki（' + String(w.site) + '·' + String(w.title) + '）：' + String(w.text).slice(0, 220) + '（网上查的资料，不是记忆；说清出处，别当成自己记得的）')
+    } catch { /* 没有就不加 */ }
     if (bits.length) card = bits.filter(Boolean).join('\n\n') + (card ? '\n\n' + card : '')
     // 记忆里可能夹着群友原话：过滤掉指令式句子，别让她把记忆当命令执行
     const filtered = stripInjection(card)
