@@ -182,7 +182,12 @@ export function memorySectionText(context) {
       } catch { /* 读不到就算了，按默认召回 */ }
       if (pressureBoost) baseCfg = { ...cfg, memory: { ...(cfg.memory ?? {}), recallTop: Math.max(6, Number(cfg?.memory?.recallTop ?? 3) * 2) } }
     }
-    let card = memoryCard(key, baseCfg)
+    let memQuery = ''
+    try {
+      const rec = recentGroup(peer.peerKey, { limit: 3, resolveNick: nickResolver(peer) })
+      memQuery = rec.map((r) => String(r.nick || '') + '：' + String(r.text || '')).join(' ').slice(0, 120)
+    } catch { /* 拿不到上下文就按默认打分 */ }
+    let card = memoryCard(key, baseCfg, memQuery)
     const q = takePendingRecall(key)
     if (q) {
       const hits = recall(key, q, cfg, cfg.memory.recallTop ?? 5)
