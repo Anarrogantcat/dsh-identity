@@ -26,6 +26,7 @@ import { syncFromApi as syncEsports, loadCache as esportsCache, dayMatches } fro
 import { resolveRoute, withRoute } from './lib/llmroute.js'
 import { dataPointer, STORE_DIR as DATA_DIR } from './lib/config.js'
 import { memoryCard, listMemory, forgetMemory, pinMemory, prunePeer, takePendingRecall, recall, memoryStats } from './lib/memory.js'
+import { memoryBrief } from './lib/speech.js'
 import { sessionIdOfContext, scaleBlock, effectiveScale } from './lib/persona.js'
 import { resolveSession, listChannels } from './lib/channel.js'
 import './lib/channel-qq.js'
@@ -187,7 +188,7 @@ export function memorySectionText(context) {
       const rec = recentGroup(peer.peerKey, { limit: 3, resolveNick: nickResolver(peer) })
       memQuery = rec.map((r) => String(r.nick || '') + '：' + String(r.text || '')).join(' ').slice(0, 120)
     } catch { /* 拿不到上下文就按默认打分 */ }
-    let card = memoryCard(key, baseCfg, memQuery)
+    let card = memoryBrief(key, baseCfg, memQuery).card
     const q = takePendingRecall(key)
     if (q) {
       const hits = recall(key, q, cfg, cfg.memory.recallTop ?? 5)
