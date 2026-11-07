@@ -15,6 +15,8 @@ const { ensureDirs } = await import(base + 'store.js')
 const identity = await import(base + 'identity.js')
 const lc = await import(base + 'lifecycle.js')
 const empathy = await import(base + 'empathy.js')
+const decide = await import(base + 'decide.js')
+const proactive = await import(base + 'proactive.js')
 ensureDirs()
 
 const results = []
@@ -53,6 +55,29 @@ let c = mk('老路')
 for (const d of [4, 3, 2]) c = lc.addEvidence(c, { kind: 'feedback', at: new Date(now - d * DAY).toISOString(), by: 'u' + d }, now, { crossGroupRequired: false })
 c = lc.confirmWith(c, { ref: 'x', by: 'user' }, now, { crossGroupRequired: false })
 case_('真人认可仍是 external 路', c.status === 'durable' && c.certifiedBy === 'external')
+
+// ── 场景组 5：该不该开口（叫她 / 不叫她 / 闲聊有由头 / 群安静）──
+case_('有人 @ 她一定回', decide.decideReply({ mentionDefault: true }).reply === true)
+case_('叫了名字也回', decide.decideReply({ nameHit: true }).reply === true)
+case_('没人叫她、没由头就不接', decide.decideReply({}).reply === false)
+case_('闲聊里有具体由头才接', decide.decideReply({ modelDirected: true }).reply === true)
+const nowMs2 = Date.now()
+case_('群安静时不许拿「想搭一句」当理由', proactive.groupActive([], nowMs2) === false)
+case_('一小时没人说话不算活跃', proactive.groupActive([
+  { origin: 'inbound', at: new Date(nowMs2 - 90 * 60000).toISOString() },
+  { origin: 'inbound', at: new Date(nowMs2 - 80 * 60000).toISOString() },
+  { origin: 'inbound', at: new Date(nowMs2 - 70 * 60000).toISOString() },
+], nowMs2) === false)
+case_('近一小时三条人在说才算活跃', proactive.groupActive([
+  { origin: 'inbound', at: new Date(nowMs2 - 20 * 60000).toISOString() },
+  { origin: 'inbound', at: new Date(nowMs2 - 10 * 60000).toISOString() },
+  { origin: 'inbound', at: new Date(nowMs2 - 1 * 60000).toISOString() },
+], nowMs2) === true)
+case_('bot 自己的话不算群活跃', proactive.groupActive([
+  { origin: 'bot', at: new Date(nowMs2 - 60000).toISOString() },
+  { origin: 'bot', at: new Date(nowMs2 - 50000).toISOString() },
+  { origin: 'bot', at: new Date(nowMs2 - 40000).toISOString() },
+], nowMs2) === false)
 
 let bad = 0
 for (const [n, ok, e] of results) {
