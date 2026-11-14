@@ -24,6 +24,23 @@ const got = await L.prefetchLinks('g_1', '看看 https://example.com/a', { fetch
 T('预取后能取到', got.length === 1 && L.takeLinks('g_1').length === 1)
 T('取过就没了', L.takeLinks('g_1').length === 0)
 
+// B 站动态：有 cookie 才调详情接口；正文从 modules 里抽
+const dyn = { code: 0, data: { item: { modules: {
+  module_author: { name: '哔哩哔哩英雄联盟赛事' },
+  module_dynamic: { desc: { text: '恭喜 GEN 拿下赛点！', rich_text_nodes: [] } },
+} } } }
+T('没 cookie 不走 B 站接口', (await L.readBiliOpus('https://www.bilibili.com/opus/123', { cookie: '', timeoutMs: 3000 })) === null)
+const got2 = await L.readBiliOpus('https://www.bilibili.com/opus/123', {
+  cookie: 'SESSDATA=fake; bili_jct=fake',
+  timeoutMs: 3000,
+  fetchImpl: async () => ({ ok: true, json: async () => dyn, headers: { get: () => 'application/json' } }),
+})
+T('有 cookie 能取到动态正文', !!got2 && got2.desc.includes('赛点'), got2)
+const d2 = L.digestBiliDynamic(dyn)
+T('正文带作者名', d2 && d2.title.includes('英雄联盟赛事'), d2 && d2.title)
+T('风控码不当成内容', L.digestBiliDynamic({ code: -352, data: null }) === null)
+T('非 B 站链接不走专用通道', (await L.readBiliOpus('https://example.com/a', { cookie: 'x' })) === null)
+
 let bad = 0
 for (const [n, pass, e] of ok) { if (pass) console.log('OK   ' + n); else { bad++; console.log('FAIL ' + n + ' ' + JSON.stringify(e)) } }
 console.log(bad ? ('失败 ' + bad) : '全部通过')
