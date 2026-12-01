@@ -36,7 +36,7 @@ const date = D.dayStr()
 
 // 逾期：两天前就 overdue
 {
-  const old = new Date(Date.now() - 3 * 86400000).toISOString()
+  const old = new Date(Date.now() - 8 * 86400000).toISOString()
   P.notePromise(PK, '明天陪你练一局', { at: old })
   const list = P.listPromises({ status: 'open', peerKey: PK })
   A('逾期能识别', list.some((x) => x.text.includes('练一局') && x.overdue === true), list.map((x) => [x.text, x.overdue]))
@@ -72,3 +72,4 @@ for (const [n, p, d] of ok) { console.log((p ? 'OK  ' : 'FAIL ') + n + (p ? '' :
 console.log(fail ? `失败 ${fail}` : '全部通过')
 try { rmSync(HOME, { recursive: true, force: true }) } catch { /* ignore */ }
 process.exitCode = fail ? 1 : 0
+

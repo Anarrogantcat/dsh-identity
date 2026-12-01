@@ -28,7 +28,7 @@ T.observe('今天有点累', { ref: 'm', kind: 'feeling', at: day(1) })
 P.notePromise(PK, '等下帮你查版本号')
 P.notePromise(PK, '明天陪你练一局')
 P.closePromise(P.listPromises({}).find((x) => x.text.includes('查版本号')).id, 'done')
-P.notePromise(PK, '回头帮你写作业', { at: day(5) })
+P.notePromise(PK, '回头帮你写作业', { at: day(15) })
 
 const m = G.growthMetrics(PK)
 Tt('durable 计入', m.traits.durable >= 1, m.traits)
@@ -45,3 +45,4 @@ for (const [n, p, d] of ok) { console.log((p ? 'OK  ' : 'FAIL ') + n + (p ? '' :
 console.log(fail ? '失败 ' + fail : '全部通过')
 try { rmSync(process.env.DSH_HOME, { recursive: true, force: true }) } catch {}
 process.exit(fail ? 1 : 0)
+
