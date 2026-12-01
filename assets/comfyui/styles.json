@@ -305,6 +305,27 @@
           "strength": 0.9
         }
       ]
+    },
+    "krea2_hyperreal": {
+      "label": "超写实 v6",
+      "desc": "Hyperrealistic v6（Krea2 专用，皮肤/光影细节最重）",
+      "positive": "hyperrealistic, ultra detailed skin texture, visible pores, cinematic lighting, subsurface scattering, 8k photo, sharp focus, masterpiece",
+      "negative": "low quality, blurry, plastic skin, anime, cartoon, watermark, text, deformed hands",
+      "replaceNegative": true,
+      "steps": 8,
+      "cfg": 1,
+      "sampler": "er_sde",
+      "scheduler": "simple",
+      "width": 768,
+      "height": 1024,
+      "workflow": "krea2_txt2img.json",
+      "ckpt": "krea2TurboOfficialComfy_krea2TurboFp8.safetensors",
+      "lora": [
+        {
+          "name": "Hyperrealistic_v6_krea2.safetensors",
+          "strength": 0.9
+        }
+      ]
     }
   }
 }
