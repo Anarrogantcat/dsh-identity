@@ -59,7 +59,7 @@
       "workflow": "zimage_txt2img.json"
     },
     "realistic_nsfw": {
-      "label": "写实·NSFW",
+      "label": "写实（内容开关版）",
       "desc": "同写实底模；默认关，要开 draw.nsfw",
       "positive": "(nsfw:1.2), explicit, photorealistic, realistic photo, natural skin texture, soft lighting",
       "negative": "low quality, bad anatomy, extra digits, watermark, text, anime, cartoon, child, minor, loli, teen",
@@ -71,7 +71,8 @@
       "width": 832,
       "height": 1024,
       "workflow": "krea2_txt2img.json",
-      "ckpt": "krea2TurboOfficialComfy_krea2TurboFp8.safetensors"
+      "ckpt": "krea2TurboOfficialComfy_krea2TurboFp8.safetensors",
+      "hidden": true
     },
     "realistic_krea2": {
       "label": "写实 Krea2",
