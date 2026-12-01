@@ -72,6 +72,14 @@
 - 定的依据：6 个 K2 底模 × 3 个代表风格（电影感/古风/超写实 v6）各跑一张，lustify 三列都稳、皮肤质感最强；redcraftHybrid 在超写实那列脸型有崩
 - 对比图：`docs/matrix-sheet.png`；单张在 `docs/matrix/`（6 行 × 3 列，行序=官方/lustify/fp8_scaled/int8/red2craft/redcraftHybrid）
 - 改之前的配置备份：`settings.json.bak-before-k2default`
+
+## 2026-12-01 晚 新增底模（已验）
+
+- `VXP_Krea2_B031_INT8` / `Moody-Amateur-Mix-V6` / `rimixkv2`：K2 系，**实测出图 + 挂 LoRA 成功**
+- `moodyWildMixZIBZID`：Z-Image 系，实测出图（Z 系没有专属 LoRA，不挂）
+- 仍在 `diffusion_models` 但**不是底模**：`Moody-Moss-Mix-V6`（带 video 分支）、`seedvr2`、`wan2.2` 四份、`moodyRealMix_xhsEdition`（血统不明）
+- 放错位置的 K2 LoRA `breasts-view-from-behind_Krea2_V1.0` 已从 diffusion_models 移回 loras
+- 名字识别已扩：`krea/vxp/rimix/amateur-mix` → Krea2，`zibzi` → Z-Image
 ## 用户偏好（别忘）
 
 - 用户可见叫「**风格**」，不是「画风」
