@@ -2,7 +2,7 @@
   "599": {
     "inputs": {
       "add_noise": "enable",
-      "noise_seed": 612410615183673,
+      "noise_seed": 37253336863284,
       "steps": 10,
       "cfg": 1,
       "sampler_name": "euler",
@@ -70,7 +70,7 @@
   "638": {
     "inputs": {
       "add_noise": "enable",
-      "noise_seed": 996575503468867,
+      "noise_seed": 430858523401060,
       "steps": 10,
       "cfg": 1,
       "sampler_name": "dpmpp_2m_sde",
@@ -131,7 +131,7 @@
   },
   "732": {
     "inputs": {
-      "filename_prefix": "image/2026-12-02/Krea2-030208",
+      "filename_prefix": "image/2026-12-02/Krea2-031401",
       "images": [
         "610",
         0
@@ -159,7 +159,7 @@
   },
   "757": {
     "inputs": {
-      "vae_name": "qwen_image_vae.safetensors"
+      "vae_name": "sharp_vae_plus_bf16.safetensors"
     },
     "class_type": "VAELoader",
     "_meta": {
@@ -170,7 +170,7 @@
   },
   "761": {
     "inputs": {
-      "unet_name": "red2craft23INT8INT4FP8_30Krea2.safetensors",
+      "unet_name": "lustify-v10-krea-turbo-fp8.safetensors",
       "weight_dtype": "default"
     },
     "class_type": "UNETLoader",
