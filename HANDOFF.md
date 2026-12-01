@@ -4,12 +4,12 @@
 
 ## 现在在哪
 
-- 版本 **1.9.336**，本地部署已生效（`C:\Users\Ranmi\.dsh\plugins\dsh-identity`）
+- 版本 **1.9.337**，本地部署已生效（`C:\Users\Ranmi\.dsh\plugins\dsh-identity`）
 - 仓库 `D:\AI\DeepSeek Harness Workspace\dsh-qqbot-refine`，分支 `feat/p0.5-wiring`
 - 远端 `dsh-identity/main` 已到 `8326846`（1.9.335 时），1.9.336 见最后一次提交
 - 推法（**schannel 必失败，加 `http.sslBackend=openssl` 就行**，别再只改 HTTP/1.1 白等）：
   `git -c http.sslBackend=openssl -c http.version=HTTP/1.1 push dsh-identity HEAD:main`
-- 测试：`node test/run-all.mjs`，**212/212 全绿**，改完必须跑
+- 测试：`node test/run-all.mjs`，**213/213 全绿**，改完必须跑
 
 ## 这轮做完了什么（生图相关）
 
@@ -34,6 +34,8 @@
 | 底模清单缓存 | 自动 | 1.9.336；内存 → 盘上（`<数据目录>/base-models.json`）→ 现查，6 小时才重查一次；启动时顺手热一次；ComfyUI 没起就拿旧清单顶着并标明 |
 | 底模清单强刷 | `#底模 刷新` | 1.9.336；装了新模型不想等 6 小时 |
 | 画状态 | `#画状态` | 1.9.336 修：以前算了额度却不说话（死命令），现在报 生图开关/ComfyUI 状态/风格/底模/额度 |
+| 单条指令小卡 | `#画帮助 <指令>` / `#帮助 <指令>` | 1.9.337；`画/风格/底模/lora/种子/张数/去噪/负面/画历史/背景/画状态` 各一张，数据是 card.js 里的 `CMD_HELP` |
+| 看清单 | `#lora` / `#底模` / `#风格` | 生图卡第 ⑤ 段「看清单 / 看状态」专门列这三条（以前和「怎么设」混在一段，容易看漏） |
 | Z-Image 图生图 | 带图 + 写实风格 | 1.9.335 补上 `zimage_img2img.json`（以前挑这条路直接「读不到工作流」）；已真跑出图验证 |
 
 ## 还没做的（按优先级）
