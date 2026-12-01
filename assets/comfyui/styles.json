@@ -1,0 +1,49 @@
+{
+  "default": "anime",
+  "styles": {
+    "anime": {
+      "label": "赛璐璐动漫",
+      "desc": "默认。干净线稿 + 柔和赛璐璐阴影，角色设定最稳",
+      "positive": "anime style, cel shading, clean lineart, soft colors, masterpiece, best quality",
+      "negative": "photorealistic, 3d render, harsh shadow",
+      "steps": 22,
+      "cfg": 7,
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras"
+    },
+    "watercolor": {
+      "label": "水彩",
+      "desc": "纸纹 + 晕染，适合安静一点的情绪",
+      "positive": "watercolor painting, soft washes, paper texture, pastel palette, delicate brushstrokes",
+      "negative": "photorealistic, 3d render, hard edges, heavy black outline",
+      "steps": 26,
+      "cfg": 6.5
+    },
+    "pixel": {
+      "label": "像素",
+      "desc": "16-bit 像素图，方形出图更合适",
+      "positive": "pixel art, 16-bit, limited palette, crisp pixels, dithering",
+      "negative": "blurry, smooth gradient, 3d render, anti-aliasing",
+      "steps": 20,
+      "cfg": 7,
+      "width": 512,
+      "height": 512
+    },
+    "flat": {
+      "label": "扁平插画",
+      "desc": "大色块 + 极简阴影，接近海报/贴纸",
+      "positive": "flat illustration, bold shapes, minimal shading, poster style, vector look",
+      "negative": "photorealistic, detailed shading, 3d render",
+      "steps": 20,
+      "cfg": 6.5
+    },
+    "sketch": {
+      "label": "铅笔线稿",
+      "desc": "单色铅笔，适合先看构图再加细节",
+      "positive": "pencil sketch, monochrome, rough lines, hatching, sketchbook",
+      "negative": "colorful, photorealistic, 3d render, digital painting",
+      "steps": 18,
+      "cfg": 6
+    }
+  }
+}
