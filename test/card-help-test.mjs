@@ -54,6 +54,26 @@ const cards = [help, draw, ...C.cmdHelpTopics().map((t) => C.cmdHelpData(t))]
 const banned = cards.filter((d) => /画风|QQ\s*机器人/.test(allText(d)))
 ok.push(['帮助卡里没有「画风」「QQ 机器人」', banned.length === 0])
 
+// 7) 底模清单卡：编号必须和 #底模 N 的序号对齐，说明和验过状态都要在
+const bmList = [
+  { name: 'anything-v5-PrtRE.safetensors', archLabel: 'SD1.5', verified: true, note: '动漫那批在用' },
+  { name: 'krea2TurboOfficialComfy_krea2TurboFp8.safetensors', archLabel: 'Krea2', verified: true, note: '官方 turbo' },
+  { name: 'krea2_turbo_fp8_scaled.safetensors', archLabel: 'Krea2', verified: false, note: '另一份 fp8' },
+  { name: 'z_image_turbo_bf16.safetensors', archLabel: 'Z-Image', verified: true, note: '写实那条' },
+]
+const bmc = C.baseModelCardData(bmList, 'krea2TurboOfficialComfy_krea2TurboFp8.safetensors')
+const bmRows = bmc.sections.flatMap((s) => s.rows)
+ok.push(['底模卡按架构分组', bmc.sections.length === 3])
+const bmNums = bmRows.map((r) => parseInt(String(r.cmd), 10)).sort((a, b) => a - b)
+ok.push(['底模卡编号覆盖 1..N 且不重复', bmNums.length === 4 && bmNums.join(',') === '1,2,3,4'])
+ok.push(['底模卡标出当前固定的那个', bmRows.some((r) => String(r.cmd).includes('★'))])
+ok.push(['底模卡带说明', bmRows.every((r) => String(r.note).length > 2)])
+ok.push(['底模卡区分验过/未实测', JSON.stringify(bmc).includes('未实测') && JSON.stringify(bmc).includes('验过')])
+ok.push(['空清单也不炸', C.baseModelCardData([], '').sections.length === 1])
+
+// 8) 底模卡也有单条说明主题
+ok.push(['有 #底模卡 的说明', !!C.cmdHelpData('底模卡')])
+
 console.log('=== 帮助卡测试 ===')
 let fail = 0
 for (const [n, p] of ok) { console.log((p ? '\u2705 ' : '\u274c ') + n); if (!p) fail++ }
