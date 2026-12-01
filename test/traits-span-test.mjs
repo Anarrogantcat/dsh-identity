@@ -33,6 +33,15 @@ for (const [i, g] of ['g1', 'g2', 'g1'].entries()) d = L.addEvidence(d, { kind: 
 d = L.recompute(d, now, { crossGroupRequired: true })
 T('跨群照样升', d.status === 'durable', d.status)
 
+// 被质疑过一次、后来又被确认：经得起质疑，算真人参与过
+let e = mk('被质疑过又站住')
+// 同一天、三个不同来源：独立证据=3，但没人确认过（避免跨天路径干扰本用例）
+for (let i = 0; i < 3; i++) e = L.addEvidence(e, { kind: 'feedback', by: 'u' + i, at: new Date(now - i * 60000).toISOString(), g: 'g1' }, now, { crossGroupRequired: true })
+e = L.refuteWith(e, { ref: 'r1', by: 'u2' }, now, { crossGroupRequired: true })
+e = L.confirmWith(e, { ref: 'c1', by: 'u1' }, now, { crossGroupRequired: true })
+T('被质疑过又站住可以升', e.status === 'durable', e.status)
+T('认证来源标为 objected', e.certifiedBy === 'objected', e.certifiedBy)
+
 let bad = 0
 for (const [n, pass, e] of ok) { if (pass) console.log('OK   ' + n); else { bad++; console.log('FAIL ' + n + ' ' + JSON.stringify(e)) } }
 console.log(bad ? ('失败 ' + bad) : '全部通过')
