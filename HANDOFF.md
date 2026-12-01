@@ -49,6 +49,8 @@
 - **LoRA 插入要先把 model 的消费者收集完**，否则 400 `dependency_cycle`
 - 模型名双反斜杠会被拒（`value_not_in_list`），用 `/object_info/LoraLoaderModelOnly` 返回的原始名
 - 宿主重启才会刷新帮助卡缓存（`helpCardPath` 在内存里）
+- **改完要同步到部署目录**，否则群里还是老行为：`.\scripts\sync-to-deploy.ps1`（`-WhatIf` 先看）。脚本已修：目录名从 `package.json` 的 name 取（现在是 `dsh-identity`，不是老的 `dsh-qqbot-refine`），比内容时去掉 CRLF，不会再天天报「65 个文件都变了」
+- 部署目录 `~/.dsh/plugins/dsh-identity`，profile 里 `desktop\node_modules\dsh-identity` 是指过去的 junction；仓库是源，部署是副本，两边不会自动同步
 
 ## 用户偏好（别忘）
 
