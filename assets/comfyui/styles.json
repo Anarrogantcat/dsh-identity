@@ -44,6 +44,33 @@
       "negative": "colorful, photorealistic, 3d render, digital painting",
       "steps": 18,
       "cfg": 6
+    },
+    "realistic": {
+      "label": "写实",
+      "desc": "Z-Image turbo（你本机那条 default_workflow）",
+      "positive": "photorealistic, realistic photo, natural skin texture, soft lighting, 35mm, high detail",
+      "negative": "low quality, bad anatomy, extra digits, missing digits, extra limbs, watermark, text, anime, cartoon, illustration",
+      "steps": 8,
+      "cfg": 1,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "width": 832,
+      "height": 1024,
+      "workflow": "zimage_txt2img.json"
+    },
+    "realistic_nsfw": {
+      "label": "写实·NSFW",
+      "desc": "同一底模；默认关，要面板 draw.nsfw 开",
+      "positive": "(nsfw:1.2), explicit, photorealistic, realistic photo, natural skin texture, soft lighting",
+      "negative": "low quality, bad anatomy, extra digits, watermark, text, anime, cartoon, child, minor, loli, teen",
+      "nsfw": true,
+      "steps": 8,
+      "cfg": 1,
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "width": 832,
+      "height": 1024,
+      "workflow": "zimage_txt2img.json"
     }
   }
 }
