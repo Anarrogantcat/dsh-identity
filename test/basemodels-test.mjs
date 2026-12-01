@@ -18,6 +18,7 @@ ok.push(['anything-v5 归 SD1.5', archOfModel('anything-v5-PrtRE.safetensors') =
 ok.push(['Z-Image 归 zimage', archOfModel('z_image_turbo_bf16.safetensors') === 'zimage'])
 ok.push(['Krea2 官方 turbo 归 krea2', archOfModel('krea2TurboOfficialComfy_krea2TurboFp8.safetensors') === 'krea2'])
 ok.push(['redcraft 系列认成 Krea2', archOfModel('redcraftHybridH3A2A_30Krea2.safetensors') === 'krea2'])
+ok.push(['名字里写 krea-turbo 的也认成 Krea2', archOfModel('lustify-v10-krea-turbo-fp8.safetensors') === 'krea2'])
 
 // 2) 认不出的必须拒（宁可拒绝也不瞎塞模型名）
 ok.push(['视频/放大模型不算底模', archOfModel('wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors') === null])
