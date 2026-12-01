@@ -4,13 +4,11 @@
 
 ## 现在在哪
 
-- 版本 **1.9.333**，本地部署已生效（`C:\Users\Ranmi\.dsh\plugins\dsh-identity`）
+- 版本 **1.9.334**，本地部署已生效（`C:\Users\Ranmi\.dsh\plugins\dsh-identity`）
 - 仓库 `D:\AI\DeepSeek Harness Workspace\dsh-qqbot-refine`，分支 `feat/p0.5-wiring`
-- **两个 commit 还没推上去**（SSL 握手一直失败，`schannel: failed to receive handshake`）：
-  - `b5a8e73` 1.9.332 撤掉纠正要饭 + 纠正改成图生图
-  - `fad5978` 1.9.333 失败自动诊断 + 质量自检
-- 推法：`git -c http.version=HTTP/1.1 push dsh-identity HEAD:main`，失败就等几分钟再试（这机器上常见）
-- 远端正本最后是 `3c48d59`（1.9.331）
+- 远端 `dsh-identity/main` 已到 `521c8b8`（1.9.334），本地和远端齐了
+- 推法（**schannel 必失败，加 `http.sslBackend=openssl` 就行**，别再只改 HTTP/1.1 白等）：
+  `git -c http.sslBackend=openssl -c http.version=HTTP/1.1 push dsh-identity HEAD:main`
 - 测试：`node test/run-all.mjs`，**211/211 全绿**，改完必须跑
 
 ## 这轮做完了什么（生图相关）
@@ -31,14 +29,15 @@
 | 排队提示 | 自动 | 读 ComfyUI `/queue` |
 | 失败诊断 | 自动 | 认得出：组合成环 / 名字不在列表 / 架构装错 / 显存 / 超时 / 服务没起 / 取图失败；认不出就说不知道 |
 | 质量自检 | 自动 | 细节密度 < 55000/MP 提醒调去噪 |
+| 画帮助卡「④ 想画得更准」 | `#画帮助` | 1.9.334 补上 `#种子/#张数/#去噪/#负面/#画历史/#lora` 六条 |
 
 ## 还没做的（按优先级）
 
-1. **把两个 commit 推上去** —— 网通就行，别的别动
-2. `#画帮助` 卡面补上 6 条新命令（`#种子/#张数/#去噪/#负面/#画历史/#lora`）—— 功能都在，只是卡面文案没写进去
+1. ~~把三个 commit 推上去~~ —— 1.9.334 这轮已推完，`dsh-identity/main` = `521c8b8`
+2. ~~`#画帮助` 卡面补上 6 条新命令~~ —— 1.9.334 已做完，卡面第 ④ 段「想画得更准」
 3. 语义级判断（「脸不像」「手歪了」）**做不到**，本地没有可靠的视觉打分；别再答应「自动看出图哪里不对」
 4. 长任务进度只有排队数，没有百分比（ComfyUI 没给进度接口，除非读 WebSocket `progress`）
-5. 防刷屏限流（同一人 N 秒内最多重画 M 次）—— 用户没要，先别加
+5. 防止刷屏限流（同一人 N 秒内最多重画 M 次）—— 用户没要，先别加
 
 ## 已知的坑（踩过，别再踩）
 
