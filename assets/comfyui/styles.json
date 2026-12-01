@@ -92,6 +92,26 @@
           "strength": 1
         }
       ]
+    },
+    "dafeiyu": {
+      "label": "大肥鱼本体",
+      "desc": "角色 LoRA（18 张设定图训的），画她自己最像",
+      "positive": "dafeiyu, 1girl, chibi, round face, very long wavy hair, dark blue to light blue gradient hair, blue eyes, single ahoge, white fluffy trim, blue whale tail, dark blue boots, cel shading",
+      "negative": "low quality, bad anatomy, extra limbs, extra digits, watermark, text",
+      "steps": 22,
+      "cfg": 7,
+      "sampler": "dpmpp_2m",
+      "scheduler": "karras",
+      "width": 512,
+      "height": 768,
+      "workflow": "sd15_txt2img.json",
+      "ckpt": "anything-v5-PrtRE.safetensors",
+      "lora": [
+        {
+          "name": "Dafeiyu_v1.safetensors",
+          "strength": 0.85
+        }
+      ]
     }
   }
 }
