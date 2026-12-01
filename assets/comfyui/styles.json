@@ -3,7 +3,7 @@
   "styles": {
     "anime": {
       "label": "赛璐璐动漫",
-      "desc": "默认。干净线稿 + 柔和赛璐璐阴影，角色设定最稳",
+      "desc": "干净线稿 + 柔和赛璐璐阴影，角色设定最稳",
       "positive": "anime style, cel shading, clean lineart, soft colors, masterpiece, best quality",
       "negative": "photorealistic, 3d render, harsh shadow",
       "steps": 22,
@@ -21,7 +21,7 @@
     },
     "pixel": {
       "label": "像素",
-      "desc": "16-bit 像素图，方形出图更合适",
+      "desc": "16-bit 像素图，方形出图更对味",
       "positive": "pixel art, 16-bit, limited palette, crisp pixels, dithering",
       "negative": "blurry, smooth gradient, 3d render, anti-aliasing",
       "steps": 20,
@@ -31,7 +31,7 @@
     },
     "flat": {
       "label": "扁平插画",
-      "desc": "大色块 + 极简阴影，接近海报/贴纸",
+      "desc": "大色块 + 极简阴影，海报/贴纸感",
       "positive": "flat illustration, bold shapes, minimal shading, poster style, vector look",
       "negative": "photorealistic, detailed shading, 3d render",
       "steps": 20,
@@ -39,7 +39,7 @@
     },
     "sketch": {
       "label": "铅笔线稿",
-      "desc": "单色铅笔，适合先看构图再加细节",
+      "desc": "单色铅笔，先看构图再加细节",
       "positive": "pencil sketch, monochrome, rough lines, hatching, sketchbook",
       "negative": "colorful, photorealistic, 3d render, digital painting",
       "steps": 18,
@@ -47,7 +47,7 @@
     },
     "realistic": {
       "label": "写实",
-      "desc": "Z-Image turbo（你本机那条 default_workflow）",
+      "desc": "Z-Image turbo 写实：21 秒，日常人像够用",
       "positive": "photorealistic, realistic photo, natural skin texture, soft lighting, 35mm, high detail",
       "negative": "low quality, bad anatomy, extra digits, missing digits, extra limbs, watermark, text, anime, cartoon, illustration",
       "steps": 8,
@@ -60,7 +60,7 @@
     },
     "realistic_nsfw": {
       "label": "写实·NSFW",
-      "desc": "同一底模；默认关，要面板 draw.nsfw 开",
+      "desc": "同写实底模；默认关，要开 draw.nsfw",
       "positive": "(nsfw:1.2), explicit, photorealistic, realistic photo, natural skin texture, soft lighting",
       "negative": "low quality, bad anatomy, extra digits, watermark, text, anime, cartoon, child, minor, loli, teen",
       "nsfw": true,
@@ -74,7 +74,7 @@
     },
     "realistic_krea2": {
       "label": "写实 Krea2",
-      "desc": "Krea2 turbo + qwen3VL + qwen_image_vae（你那条正在跑的工作流）",
+      "desc": "Krea2 写实底模，脸和皮肤最稳；慢一点但最像真人",
       "positive": "photorealistic, cinematic photo, natural skin texture, soft light, 35mm, shallow depth of field",
       "negative": "low quality, blurry, deformed hands, extra digits, watermark, text, cartoon, illustration",
       "replaceNegative": true,
@@ -115,7 +115,7 @@
     },
     "krea2_cinematic": {
       "label": "电影感",
-      "desc": "Krea2 写实底模 + 指定 LoRA",
+      "desc": "电影级打光 + 胶片颗粒，夜景和特写好看",
       "positive": "cinematic photo, dramatic lighting, film grain, anamorphic lens, shallow depth of field, photorealistic",
       "negative": "low quality, blurry, deformed hands, extra digits, watermark, text, cartoon",
       "replaceNegative": true,
@@ -140,7 +140,7 @@
     },
     "krea2_anim2real": {
       "label": "动漫转真人",
-      "desc": "Krea2 写实底模 + 指定 LoRA",
+      "desc": "动漫构图转真人质感，适合把二次元图变真人",
       "positive": "anime to real, photorealistic person, natural skin",
       "negative": "low quality, blurry, deformed hands, extra digits, watermark, text, cartoon",
       "replaceNegative": true,
@@ -161,7 +161,7 @@
     },
     "krea2_guofeng": {
       "label": "古风",
-      "desc": "Krea2 写实底模 + 指定 LoRA",
+      "desc": "古风工笔 + 柔光，汉服、庭院、长笛那类",
       "positive": "ancient chinese style, hanfu, ink wash atmosphere, photorealistic",
       "negative": "low quality, blurry, deformed hands, extra digits, watermark, text, cartoon",
       "replaceNegative": true,
@@ -182,7 +182,7 @@
     },
     "krea2_techwear": {
       "label": "机能风",
-      "desc": "Krea2 写实底模 + 指定 LoRA",
+      "desc": "机能风：暗色、金属件、雨夜街头",
       "positive": "techwear outfit, urban street, photorealistic, cool tones",
       "negative": "low quality, blurry, deformed hands, extra digits, watermark, text, cartoon",
       "replaceNegative": true,
@@ -203,7 +203,7 @@
     },
     "krea2_mystic": {
       "label": "暗黑神秘",
-      "desc": "Krea2 写实底模 + 指定 LoRA",
+      "desc": "暗黑神秘：低光、烟雾、冷蓝高光",
       "positive": "dark mystic atmosphere, moody lighting, photorealistic",
       "negative": "low quality, blurry, deformed hands, extra digits, watermark, text, cartoon",
       "replaceNegative": true,
@@ -224,7 +224,7 @@
     },
     "k2_anime": {
       "label": "K2 动漫（干净线稿）",
-      "desc": "Krea2 底模 + 动漫风 LoRA（实测出的）",
+      "desc": "K2 动漫·干净线稿：线条利落，适合立绘",
       "positive": "anime style, cel shading, clean lineart, 1girl, masterpiece, best quality",
       "negative": "low quality, blurry, watermark, text, photorealistic",
       "replaceNegative": true,
@@ -245,7 +245,7 @@
     },
     "k2_anime_v1": {
       "label": "K2 动漫（柔和）",
-      "desc": "Krea2 底模 + 动漫风 LoRA（实测出的）",
+      "desc": "K2 动漫·柔和：上色更软，日常构图舒服",
       "positive": "anime style, cel shading, clean lineart, 1girl, masterpiece, best quality",
       "negative": "low quality, blurry, watermark, text, photorealistic",
       "replaceNegative": true,
@@ -266,7 +266,7 @@
     },
     "k2_anime_innie": {
       "label": "K2 动漫（插画感）",
-      "desc": "Krea2 底模 + 动漫风 LoRA（实测出的）",
+      "desc": "K2 动漫·插画感：偏厚涂，适合当海报",
       "positive": "anime style, cel shading, clean lineart, 1girl, masterpiece, best quality",
       "negative": "low quality, blurry, watermark, text, photorealistic",
       "replaceNegative": true,
@@ -287,7 +287,7 @@
     },
     "krea2_velvet_myth": {
       "label": "天鹅绒神话",
-      "desc": "天鹅绒质感的神话奇幻风格（多架构通用 LoRA，这里配 Krea2）",
+      "desc": "天鹅绒质感的神话奇幻，庄重一点的味道",
       "positive": "velvet myth fantasy art, ornate fantasy costume, rich velvet texture, mythical atmosphere, dramatic rim light, intricate details, painterly, masterpiece",
       "negative": "low quality, blurry, flat lighting, watermark, text, photo",
       "replaceNegative": true,
@@ -308,7 +308,7 @@
     },
     "krea2_hyperreal": {
       "label": "超写实 v6",
-      "desc": "Hyperrealistic v6（Krea2 专用，皮肤/光影细节最重）",
+      "desc": "皮肤毛孔级细节，光影最重；脸部特写最猛",
       "positive": "hyperrealistic, ultra detailed skin texture, visible pores, cinematic lighting, subsurface scattering, 8k photo, sharp focus, masterpiece",
       "negative": "low quality, blurry, plastic skin, anime, cartoon, watermark, text, deformed hands",
       "replaceNegative": true,
