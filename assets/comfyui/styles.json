@@ -71,6 +71,27 @@
       "width": 832,
       "height": 1024,
       "workflow": "zimage_txt2img.json"
+    },
+    "realistic_krea2": {
+      "label": "写实 Krea2",
+      "desc": "Krea2 turbo + qwen3VL + qwen_image_vae（你那条正在跑的工作流）",
+      "positive": "photorealistic, cinematic photo, natural skin texture, soft light, 35mm, shallow depth of field",
+      "negative": "low quality, blurry, deformed hands, extra digits, watermark, text, cartoon, illustration",
+      "replaceNegative": true,
+      "steps": 8,
+      "cfg": 1,
+      "sampler": "er_sde",
+      "scheduler": "simple",
+      "width": 768,
+      "height": 1024,
+      "workflow": "krea2_txt2img.json",
+      "ckpt": "krea2TurboOfficialComfy_krea2TurboFp8.safetensors",
+      "lora": [
+        {
+          "name": "RealisticSnapshotKrea2.safetensors",
+          "strength": 1
+        }
+      ]
     }
   }
 }
