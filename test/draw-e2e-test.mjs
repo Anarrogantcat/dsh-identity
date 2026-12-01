@@ -30,7 +30,7 @@ const gate = createGate({ getConfig: loadConfig, saveConfig, diagRef: { counts: 
 const send = (content, id) => gate.onInbound(bot, { __onebot: true, scope: 'group', peer: 'GD', sender: 'U-MEMBER', senderName: '群友', content, msgId: id, attachments: [], mentions: [] });
 const ok = []; const T = (n, c, e) => ok.push([n, !!c, e]);
 await send('画条大肥鱼', 'd1');
-T("「画条大肥鱼」给出草稿确认（不立刻画）", texts.some((s) => s.includes("我准备这样画")) && images.length === 0, texts.slice(-1));
+T("「画条大肥鱼」给出草稿确认（不立刻画）", texts.some((s) => s.includes("好，准备画")) && images.length === 0, texts.slice(-1));
 await send('画吧', 'd2');
 await new Promise((r) => setTimeout(r, 2500));
 T("确认后真的发图", images.length >= 1, { images, texts: texts.slice(-2) });
@@ -38,7 +38,7 @@ const p = images[0] && (images[0].localPath || images[0].url);
 // 再说一次「生成一张图」——没有任何描述，也应该走草稿
 texts.length = 0; images.length = 0;
 await send('生成一张图', 'd3');
-T("「生成一张图」（无描述）也出草稿", texts.some((s) => s.includes("我准备这样画")), texts.slice(-1));
+T("「生成一张图」（无描述）也出草稿", texts.some((s) => s.includes("好，准备画")), texts.slice(-1));
 await send('画吧', 'd4');
 await new Promise((r) => setTimeout(r, 2500));
 T("无描述确认后也能出图", images.length >= 1, { images: images.length });

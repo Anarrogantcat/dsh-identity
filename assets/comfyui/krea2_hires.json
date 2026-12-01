@@ -1,0 +1,264 @@
+{
+  "599": {
+    "inputs": {
+      "add_noise": "enable",
+      "noise_seed": 37253336863284,
+      "steps": 10,
+      "cfg": 1,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "start_at_step": 0,
+      "end_at_step": 10,
+      "return_with_leftover_noise": "enable",
+      "model": [
+        "857",
+        0
+      ],
+      "positive": [
+        "627",
+        0
+      ],
+      "negative": [
+        "858",
+        0
+      ],
+      "latent_image": [
+        "698",
+        0
+      ]
+    },
+    "class_type": "KSamplerAdvanced",
+    "_meta": {
+      "title": "K采样器（高级）",
+      "cnr_id": "comfy-core",
+      "ver": "0.12.3"
+    }
+  },
+  "610": {
+    "inputs": {
+      "samples": [
+        "638",
+        0
+      ],
+      "vae": [
+        "757",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE解码",
+      "cnr_id": "comfy-core",
+      "ver": "0.12.3"
+    }
+  },
+  "627": {
+    "inputs": {
+      "text": "A realistic photograph shot on a Phase One IQ4 150MP with a Schneider Kreuznach 110mm f/2.8 LS lens at f/2.8, ISO 100, 1/250s.\n\n一位极美的古风女性，身材高挑，黑色长发凌乱散落于面颊与肩颈，发丝间缀有细碎银质流苏饰品随风轻晃。\n\n她上身赤裸露出massive saggy breasts,左手持一柄墨色油纸伞，伞面绘有金线山水纹。\n\n她站在暮色园林中的光滑深色石板路上，面对镜头单腿站立，双手自然舒展，正在舞蹈，身姿挺拔纤细，裙摆在石板上铺展开来形成大面积的银白色扇形。\n\n背景是暮色中的古典园林，远处有白墙灰瓦的亭台楼阁隐约可见，梨花树丛中花瓣与细碎飘雪混杂在空气中飞舞，光线昏沉仅由侧上方柔光勾勒人物轮廓形成强烈明暗对比。\n\n竖版全身构图，镜头微微俯拍。人物居中偏右占画面约三分之二，前景大量花瓣飘浮在镜头前方形成虚化的白色色块，上方保留垂落的梨花枝条和灰蓝色暮色天空。110mm中画幅镜头中长焦压缩空间，人物锐利清晰，远处亭台楼阁和梨花树丛柔和虚化。\n\n暮色天光从侧上方洒下，在人物银白长裙和薄纱大袖衫上形成冷调的高光与柔和的暗部过渡，银质流苏饰品反射微弱光点。墨色油纸伞的金线山水纹在昏暗光线下隐约可辨。梨花花瓣呈半透明的白色在空中飘浮。整体色调以银白、灰蓝、暗金为主，低饱和度处理色彩过渡柔和。\n\nWlop光影处理手法的东方美学意境。",
+      "clip": [
+        "755",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP文本编码",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.73"
+    }
+  },
+  "638": {
+    "inputs": {
+      "add_noise": "enable",
+      "noise_seed": 430858523401060,
+      "steps": 10,
+      "cfg": 1,
+      "sampler_name": "dpmpp_2m_sde",
+      "scheduler": "sgm_uniform",
+      "start_at_step": 6,
+      "end_at_step": 999,
+      "return_with_leftover_noise": "enable",
+      "model": [
+        "857",
+        0
+      ],
+      "positive": [
+        "627",
+        0
+      ],
+      "negative": [
+        "858",
+        0
+      ],
+      "latent_image": [
+        "860",
+        0
+      ]
+    },
+    "class_type": "KSamplerAdvanced",
+    "_meta": {
+      "title": "K采样器（高级）",
+      "cnr_id": "comfy-core",
+      "ver": "0.12.3"
+    }
+  },
+  "651": {
+    "inputs": {
+      "images": [
+        "610",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image (2ND) Fine Details",
+      "cnr_id": "comfy-core",
+      "ver": "0.12.3"
+    }
+  },
+  "698": {
+    "inputs": {
+      "width": 832,
+      "height": 1024,
+      "batch_size": 1
+    },
+    "class_type": "EmptyLatentImage",
+    "_meta": {
+      "title": "Empty Latent Image (Base Dimensions) 初始大小",
+      "cnr_id": "comfy-core",
+      "ver": "0.12.3"
+    }
+  },
+  "732": {
+    "inputs": {
+      "filename_prefix": "image/2026-12-02/Krea2-031401",
+      "images": [
+        "610",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "保存图像",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.64"
+    }
+  },
+  "755": {
+    "inputs": {
+      "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
+      "type": "krea2",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "加载CLIP",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.73"
+    }
+  },
+  "757": {
+    "inputs": {
+      "vae_name": "sharp_vae_plus_bf16.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "加载VAE",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.73"
+    }
+  },
+  "761": {
+    "inputs": {
+      "unet_name": "lustify-v10-krea-turbo-fp8.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "UNet加载器",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.73"
+    }
+  },
+  "828": {
+    "inputs": {
+      "images": [
+        "829",
+        0
+      ]
+    },
+    "class_type": "PreviewImage",
+    "_meta": {
+      "title": "Preview Image (1ST) FAST",
+      "cnr_id": "comfy-core",
+      "ver": "0.12.3"
+    }
+  },
+  "829": {
+    "inputs": {
+      "samples": [
+        "599",
+        0
+      ],
+      "vae": [
+        "757",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE解码",
+      "cnr_id": "comfy-core",
+      "ver": "0.12.3"
+    }
+  },
+  "857": {
+    "inputs": {
+      "PowerLoraLoaderHeaderWidget": {
+        "type": "PowerLoraLoaderHeaderWidget"
+      },
+      "➕ Add Lora": "",
+      "model": [
+        "761",
+        0
+      ]
+    },
+    "class_type": "Power Lora Loader (rgthree)",
+    "_meta": {
+      "title": "Power Lora Loader (rgthree)",
+      "cnr_id": "rgthree-comfy",
+      "ver": "8ff50e4521881eca1fe26aec9615fc9362474931"
+    }
+  },
+  "858": {
+    "inputs": {
+      "text": "",
+      "clip": [
+        "755",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP文本编码",
+      "cnr_id": "comfy-core",
+      "ver": "0.3.73"
+    }
+  },
+  "860": {
+    "inputs": {
+      "upscale_method": "bilinear",
+      "scale_by": 1.5,
+      "samples": [
+        "599",
+        0
+      ]
+    },
+    "class_type": "LatentUpscaleBy",
+    "_meta": {
+      "title": "缩放Latent（比例）",
+      "cnr_id": "comfy-core",
+      "ver": "0.28.0"
+    }
+  }
+}

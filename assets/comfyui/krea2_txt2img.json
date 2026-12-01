@@ -2,7 +2,7 @@
   "2": {
     "class_type": "CLIPLoader",
     "inputs": {
-      "clip_name": "qwen3VLInstruct4bHeretic_v10.safetensors",
+      "clip_name": "qwen3vl_4b_fp8_scaled.safetensors",
       "type": "krea2",
       "device": "default"
     }
@@ -97,7 +97,7 @@
   "32": {
     "class_type": "UNETLoader",
     "inputs": {
-      "unet_name": "krea2TurboOfficialComfy_krea2TurboFp8.safetensors",
+      "unet_name": "lustify-v10-krea-turbo-fp8.safetensors",
       "weight_dtype": "default"
     }
   },

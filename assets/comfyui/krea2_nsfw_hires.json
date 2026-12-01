@@ -296,7 +296,13 @@
       "model": [
         "761",
         0
-      ]
+      ],
+      "lora_16": {
+        "on": true,
+        "lora": "krea2\\Detailer-KREA2.safetensors",
+        "strength": 1.75,
+        "strengthTwo": null
+      }
     },
     "class_type": "Power Lora Loader (rgthree)",
     "_meta": {
