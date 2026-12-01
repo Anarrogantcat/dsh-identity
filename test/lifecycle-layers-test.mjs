@@ -31,7 +31,8 @@ A('同日重复 + 有人认过也不够（独立证据=1）', same.status === 't
 // 4) 跨天三次 + 有人认过 → durable
 let cross = L.makeTrait({ text: '跨天三次' });
 for (const d of [3, 2, 1]) cross = L.addEvidence(cross, { kind: 'correction', ref: 'c' + d, at: at(d) }, now);
-A('跨 3 天但没人认过：还是 tentative', cross.status === 'tentative', { status: cross.status, hits: cross.hits });
+// 2026-12-01 起：跨天本身即稳定性证明，不再要求额外有人认可
+A('跨 3 天、没人认过也能升（跨天准入）', cross.status === 'durable' && cross.certifiedBy === 'self', { status: cross.status, by: cross.certifiedBy });
 cross = L.confirmWith(cross, { ref: 'mem:c', by: 'user' }, now);
 A('跨 3 天 + 有人认过 → durable', cross.status === 'durable', { status: cross.status, hits: cross.hits });
 A('durable 置信度更高', cross.confidence >= 0.6, cross.confidence);

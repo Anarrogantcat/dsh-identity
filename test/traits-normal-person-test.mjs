@@ -46,7 +46,8 @@ const ev = (d, kind = 'self-say', ref = '') => ({ at: new Date(base + d * DAY).t
   let t = mk()
   for (let d = 0; d < 3; d++) t = L.addEvidence(t, ev(d, 'self-say', 'r' + d))
   T_('跨三天独立证据=3', t.evidence && L.evidenceStats(t.evidence).independent === 3, L.evidenceStats(t.evidence))
-  T_('没人认过就不升', t.status === 'tentative', t.status)
+  // 2026-12-01 规则变更：跨三天即准入（跨群或跨天二选一），同一天堆三条仍不升
+  T_('没人认过但跨三天可以升', t.status === 'durable' && t.certifiedBy === 'self', t.status)
 }
 
 // 三、跨三天 + 群友亲口认过一次 → durable
