@@ -1,0 +1,23 @@
+[
+  { "group": "角色", "name": "Dafeiyu_v1.safetensors", "label": "大肥鱼本体", "desc": "18 张设定图训的，画她自己最像（SD1.5）" },
+  { "group": "角色", "name": "Tifa-L-800_000003200.safetensors", "label": "蒂法", "desc": "FF7 蒂法，Krea2 上能直接叠" },
+  { "group": "角色", "name": "Krea_2_Xiao Xi_epoch_10.safetensors", "label": "小希", "desc": "Krea2 人物 LoRA，偏幼态，慎用" },
+
+  { "group": "画质 / 质感", "name": "Hyperrealistic_v6_krea2.safetensors", "label": "超写实 v6", "desc": "皮肤毛孔级细节，脸部特写最猛" },
+  { "group": "画质 / 质感", "name": "RealisticSnapshotKrea2.safetensors", "label": "写实快照", "desc": "像随手拍的照片，柔光人像好用" },
+  { "group": "画质 / 质感", "name": "getphatKrea2RealityHardcoreLITE.safetensors", "label": "硬核写实 LITE", "desc": "对比更强、光线更硬，别拉满" },
+  { "group": "画质 / 质感", "name": "Krea-2-Turbo-Projector-Scale-LoRA-Diffusers.safetensors", "label": "Turbo 投影缩放", "desc": "修 Turbo 底模的质感，日常挂着也不亏" },
+
+  { "group": "风格", "name": "Chinese style.safetensors", "label": "国风", "desc": "工笔/国画那路子，配古风描述" },
+  { "group": "风格", "name": "KNP_000003000.safetensors", "label": "K2 动漫", "desc": "干净线稿 + 赛璐璐，立绘最好用" },
+  { "group": "风格", "name": "innievag.safetensors", "label": "K2 插画感", "desc": "厚涂一点，适合海报" },
+  { "group": "风格", "name": "MossMythD4rkL1nes.safetensors", "label": "暗黑线稿", "desc": "深色高对比，线条重" },
+  { "group": "风格", "name": "krea2 edit Anime to Real_000001500.safetensors", "label": "动漫转真人", "desc": "把二次元构图翻成真人，图生图绝配" },
+
+  { "group": "身体 / 细节", "name": "bodyFIT_Krea2_FINAL_LoRA.safetensors", "label": "体态", "desc": "身形曲线，强度 0.6-0.8，太高会走形" },
+  { "group": "身体 / 细节", "name": "breast_size_v2_krea2_loraholic.safetensors", "label": "胸部尺寸", "desc": "0.4-0.6 就够，别贪" },
+  { "group": "身体 / 细节", "name": "ass_v2_krea2_loraholic.safetensors", "label": "臀线", "desc": "侧面/背面构图才有用" },
+  { "group": "身体 / 细节", "name": "hair_length_krea2_loraholic.safetensors", "label": "发长", "desc": "负强度变短、正强度变长" },
+
+  { "group": "NSFW（默认关）", "name": "__nsfw__", "label": "还有 20 多个 NSFW 类", "desc": "不逐条列；要主人在面板把「生图 · NSFW」打开才生效" }
+]
