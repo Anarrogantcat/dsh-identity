@@ -4,12 +4,12 @@
 
 ## 现在在哪
 
-- 版本 **1.9.334**，本地部署已生效（`C:\Users\Ranmi\.dsh\plugins\dsh-identity`）
+- 版本 **1.9.335**，本地部署已生效（`C:\Users\Ranmi\.dsh\plugins\dsh-identity`）
 - 仓库 `D:\AI\DeepSeek Harness Workspace\dsh-qqbot-refine`，分支 `feat/p0.5-wiring`
-- 远端 `dsh-identity/main` 已到 `521c8b8`（1.9.334），本地和远端齐了
+- 远端 `dsh-identity/main` 已到 `09c1446`（1.9.335），本地和远端齐了
 - 推法（**schannel 必失败，加 `http.sslBackend=openssl` 就行**，别再只改 HTTP/1.1 白等）：
   `git -c http.sslBackend=openssl -c http.version=HTTP/1.1 push dsh-identity HEAD:main`
-- 测试：`node test/run-all.mjs`，**211/211 全绿**，改完必须跑
+- 测试：`node test/run-all.mjs`，**212/212 全绿**，改完必须跑
 
 ## 这轮做完了什么（生图相关）
 
@@ -29,7 +29,9 @@
 | 排队提示 | 自动 | 读 ComfyUI `/queue` |
 | 失败诊断 | 自动 | 认得出：组合成环 / 名字不在列表 / 架构装错 / 显存 / 超时 / 服务没起 / 取图失败；认不出就说不知道 |
 | 质量自检 | 自动 | 细节密度 < 55000/MP 提醒调去噪 |
-| 画帮助卡「④ 想画得更准」 | `#画帮助` | 1.9.334 补上 `#种子/#张数/#去噪/#负面/#画历史/#lora` 六条 |
+| 画帮助卡「④ 想画得更准」 | `#画帮助` | 1.9.334 补上 `#种子/#张数/#去噪/#负面/#画历史/#lora` 六条，1.9.335 又加 `#底模` |
+| 切底模 | `#底模` / `#底模 2` / `#底模 默认` | 1.9.335；清单从 ComfyUI `/object_info` 现查，按架构自动换工作流（`lib/basemodels.js` 是唯一规则出处） |
+| Z-Image 图生图 | 带图 + 写实风格 | 1.9.335 补上 `zimage_img2img.json`（以前挑这条路直接「读不到工作流」）；已真跑出图验证 |
 
 ## 还没做的（按优先级）
 
@@ -51,6 +53,10 @@
 - 宿主重启才会刷新帮助卡缓存（`helpCardPath` 在内存里）
 - **改完要同步到部署目录**，否则群里还是老行为：`.\scripts\sync-to-deploy.ps1`（`-WhatIf` 先看）。脚本已修：目录名从 `package.json` 的 name 取（现在是 `dsh-identity`，不是老的 `dsh-qqbot-refine`），比内容时去掉 CRLF，不会再天天报「65 个文件都变了」
 - 部署目录 `~/.dsh/plugins/dsh-identity`，profile 里 `desktop\node_modules\dsh-identity` 是指过去的 junction；仓库是源，部署是副本，两边不会自动同步
+- **底模和架构绑死**：换底模必须同时换工作流，规则只写在 `lib/basemodels.js`（`ARCHS` + `pickWorkflow`）。别在别处再手写 `/krea2/i` 那种正则挑工作流——`zimage_img2img.json` 之前就是缺文件，图生图挑到它直接「读不到工作流」
+- **模型名认不出就拒绝**：`archOfModel` 只认得出 sd15/zimage/krea2 三族，`wan2.2/minimax/seedvr` 这类视频放大模型明确排除；名字血统不明的（moody 系列）不猜、不让切
+- **切了架构就得换采样参数**：turbo 架构 8 步、SD1.5 要 20+ 步；架构不一致时用该架构的默认值，LoRA 也不带过去（Krea2 的 LoRA 挂 SD1.5 必炸）
+- **部署脚本以前漏 assets**：新加的工作流/背景图只在仓库里，群里就炸、本地看着全好。`sync-to-deploy.ps1` 现在连 `assets/` 一起同步
 
 ## 用户偏好（别忘）
 
