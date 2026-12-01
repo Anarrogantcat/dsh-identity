@@ -23,7 +23,7 @@ const autoHit = D.buildDrawPrompt("大肥鱼在吃白饭", { character: 'auto' }
 T("auto：提到她才套角色底子", autoHit.startsWith(D.BASE_PROMPT) && autoHit.includes("大肥鱼在吃白饭"), autoHit.slice(0, 120));
 T("默认是 auto", DEFAULTS.draw.character === 'auto', DEFAULTS.draw.character);
 T("负面词覆盖常见崩坏", /worst quality/.test(D.BASE_NEGATIVE) && /extra limbs/.test(D.BASE_NEGATIVE), D.BASE_NEGATIVE.slice(0, 60));
-T("默认尺寸 512x768", DEFAULTS.draw.width === 512 && DEFAULTS.draw.height === 768, DEFAULTS.draw);
+T("默认尺寸 1152x2048（2K 半身像）", DEFAULTS.draw.width === 1152 && DEFAULTS.draw.height === 2048, { w: DEFAULTS.draw.width, h: DEFAULTS.draw.height });
 T("群友默认可用、额度 3/2", DEFAULTS.draw.members === true && DEFAULTS.draw.perGroupHour === 3 && DEFAULTS.draw.perUserDay === 2, DEFAULTS.draw);
 T("生图页签存在", TABS.some((t) => t[0] === "draw"), TABS.map((t) => t[0]).join(","));
 T("字段都在 draw 页", ["draw.enabled","draw.members","draw.width","draw.height","draw.steps","draw.character"].every((k) => (FIELD_MAP.get(k) || {}).tab === "draw"));
