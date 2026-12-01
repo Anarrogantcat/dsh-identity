@@ -67,6 +67,24 @@ if (Test-Path $libSrc) {
   }
 }
 
+# 资源也要同步：新加的工作流/背景图漏了就只在群里炸，本地看一切正常
+$asSrc = Join-Path $src 'assets'
+$asDst = Join-Path $dst 'assets'
+if (Test-Path $asSrc) {
+  foreach ($item in Get-ChildItem $asSrc -Recurse -File) {
+    $rel = $item.FullName.Substring($asSrc.Length + 1)
+    $d = Join-Path $asDst $rel
+    if (Test-SameFile $item.FullName $d) { continue }
+    $changed++
+    Write-Host ("  ~ assets/" + $rel)
+    if (-not $WhatIf) {
+      $dir = Split-Path -Parent $d
+      if (-not (Test-Path $dir)) { New-Item -ItemType Directory -Force -Path $dir | Out-Null }
+      Copy-Item -Force $item.FullName $d
+    }
+  }
+}
+
 Write-Host ''
 if ($changed -eq 0) { Write-Host '已经是最新，没有需要同步的文件。' }
 elseif ($WhatIf) { Write-Host ("将同步 " + $changed + " 个文件（-WhatIf 未写入）") }
