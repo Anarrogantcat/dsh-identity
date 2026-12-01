@@ -76,7 +76,7 @@ A('画风可以指定底模', wfCk['1'].inputs.ckpt_name === 'other-model.safete
 
 // ── 确认文案带画风 ──
 const draft = D.draftMessage({ userText: '大肥鱼抱着饭碗', style: 'pixel', styleLabel: '像素', width: 512, height: 512, steps: 20, ttl: 90 }, [])
-A('确认文案标出画风', /画风：像素（pixel）/.test(draft), draft)
+A('确认文案标出风格', /风格：像素（pixel）/.test(draft), draft)
 
 console.log('=== 画风（注册表 / 识别 / 工作流注入）测试 ===')
 let fail = 0
@@ -86,3 +86,4 @@ for (const [n, p, e] of ok) {
 }
 console.log(fail ? ('失败 ' + fail) : ('全部通过 ' + ok.length + '/' + ok.length))
 process.exitCode = fail ? 1 : 0
+
