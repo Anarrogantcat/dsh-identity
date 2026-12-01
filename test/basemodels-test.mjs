@@ -77,6 +77,14 @@ ok.push(['验过的标 verified', describeModel('anything-v5-PrtRE.safetensors')
 ok.push(['没验过的标出来', describeModel('krea2_turbo_fp8_scaled.safetensors').verified === false])
 ok.push(['长名字会截断', shortModelName('krea2TurboOfficialComfy_krea2TurboFp8.safetensors').length <= 28])
 
+// 9) 清单缓存：新鲜度说人话，缓存窗口别小于一小时（不然等于每次都查）
+const { cacheAgeText, CACHE_TTL_MS } = M
+ok.push(['没查过就说没查过', cacheAgeText(0) === '没查过'])
+ok.push(['刚查的能认出来', cacheAgeText(Date.now() - 5000) === '刚查的'])
+ok.push(['几分钟前说分钟', /分钟前查的/.test(cacheAgeText(Date.now() - 7 * 60 * 1000))])
+ok.push(['几小时前说小时', /小时前查的/.test(cacheAgeText(Date.now() - 3 * 3600 * 1000))])
+ok.push(['缓存窗口够长（不会每次都查）', CACHE_TTL_MS >= 60 * 60 * 1000])
+
 console.log('=== 底模册测试 ===')
 let fail = 0
 for (const [n, p] of ok) { console.log((p ? '\u2705 ' : '\u274c ') + n); if (!p) fail++ }

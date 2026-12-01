@@ -4,9 +4,9 @@
 
 ## 现在在哪
 
-- 版本 **1.9.335**，本地部署已生效（`C:\Users\Ranmi\.dsh\plugins\dsh-identity`）
+- 版本 **1.9.336**，本地部署已生效（`C:\Users\Ranmi\.dsh\plugins\dsh-identity`）
 - 仓库 `D:\AI\DeepSeek Harness Workspace\dsh-qqbot-refine`，分支 `feat/p0.5-wiring`
-- 远端 `dsh-identity/main` 已到 `09c1446`（1.9.335），本地和远端齐了
+- 远端 `dsh-identity/main` 已到 `8326846`（1.9.335 时），1.9.336 见最后一次提交
 - 推法（**schannel 必失败，加 `http.sslBackend=openssl` 就行**，别再只改 HTTP/1.1 白等）：
   `git -c http.sslBackend=openssl -c http.version=HTTP/1.1 push dsh-identity HEAD:main`
 - 测试：`node test/run-all.mjs`，**212/212 全绿**，改完必须跑
@@ -31,6 +31,9 @@
 | 质量自检 | 自动 | 细节密度 < 55000/MP 提醒调去噪 |
 | 画帮助卡「④ 想画得更准」 | `#画帮助` | 1.9.334 补上 `#种子/#张数/#去噪/#负面/#画历史/#lora` 六条，1.9.335 又加 `#底模` |
 | 切底模 | `#底模` / `#底模 2` / `#底模 默认` | 1.9.335；清单从 ComfyUI `/object_info` 现查，按架构自动换工作流（`lib/basemodels.js` 是唯一规则出处） |
+| 底模清单缓存 | 自动 | 1.9.336；内存 → 盘上（`<数据目录>/base-models.json`）→ 现查，6 小时才重查一次；启动时顺手热一次；ComfyUI 没起就拿旧清单顶着并标明 |
+| 底模清单强刷 | `#底模 刷新` | 1.9.336；装了新模型不想等 6 小时 |
+| 画状态 | `#画状态` | 1.9.336 修：以前算了额度却不说话（死命令），现在报 生图开关/ComfyUI 状态/风格/底模/额度 |
 | Z-Image 图生图 | 带图 + 写实风格 | 1.9.335 补上 `zimage_img2img.json`（以前挑这条路直接「读不到工作流」）；已真跑出图验证 |
 
 ## 还没做的（按优先级）
@@ -57,6 +60,9 @@
 - **模型名认不出就拒绝**：`archOfModel` 只认得出 sd15/zimage/krea2 三族，`wan2.2/minimax/seedvr` 这类视频放大模型明确排除；名字血统不明的（moody 系列）不猜、不让切
 - **切了架构就得换采样参数**：turbo 架构 8 步、SD1.5 要 20+ 步；架构不一致时用该架构的默认值，LoRA 也不带过去（Krea2 的 LoRA 挂 SD1.5 必炸）
 - **部署脚本以前漏 assets**：新加的工作流/背景图只在仓库里，群里就炸、本地看着全好。`sync-to-deploy.ps1` 现在连 `assets/` 一起同步
+- **底模清单别每问一次就现查**：缓存三层——内存 → `<数据目录>/base-models.json`（6 小时新鲜，14 天内可当旧货顶着用）→ 现查。启动时热一次；`#底模 刷新` 强刷。出图路径完全不碰这里
+- **帮助卡有两张**：`#帮助` 是总卡（`helpCardData`）、`#画帮助` 是生图卡（`drawHelpData`）。加命令两边都要补，加完渲染出来看一眼别截断（`helpCardPath` 有内存缓存，宿主不重启看不到新总卡）
+- **`#画状态` 曾经是死命令**：算了额度直接 `return true`，一个字不发。改命令时看见 `case` 里只算不说就去补 `say`
 
 ## 用户偏好（别忘）
 

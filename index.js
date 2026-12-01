@@ -651,6 +651,14 @@ export async function apply(ctx, config = {}) {
     return
   }
   try { installProcessHooks(logger); logRun('boot') } catch { /* ignore */ }
+  // 底模清单先热一次：ComfyUI 开着就趁现在记下来（6 小时缓存），之后「#底模」不用现查。
+  // 没开也不影响启动，几秒后自己放弃；出图路径完全不碰这里。
+  try {
+    void import('./lib/basemodels.js')
+      .then((m) => m.installedBaseModels(config))
+      .then((r) => { if (r?.ok) audit('draw.modelsWarm', { ckpt: r.ckpt.length, unet: r.unet.length, cached: !!r.cached }) })
+      .catch(() => {})
+  } catch { /* ignore */ }
   // 清掉我们测试留下的孤儿浏览器（payqr-edge-*），历史事故：泄漏 700+ 个 msedge
   try { scheduleBrowserSweep({ logger }) } catch { /* ignore */ }
   // 策略存储：没有就落一份默认（动作模式/限额/确认码都在这里，与模型隔离）
