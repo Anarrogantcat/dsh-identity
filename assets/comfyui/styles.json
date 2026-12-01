@@ -66,11 +66,12 @@
       "nsfw": true,
       "steps": 8,
       "cfg": 1,
-      "sampler": "res_multistep",
+      "sampler": "er_sde",
       "scheduler": "simple",
       "width": 832,
       "height": 1024,
-      "workflow": "zimage_txt2img.json"
+      "workflow": "krea2_txt2img.json",
+      "ckpt": "krea2TurboOfficialComfy_krea2TurboFp8.safetensors"
     },
     "realistic_krea2": {
       "label": "写实 Krea2",

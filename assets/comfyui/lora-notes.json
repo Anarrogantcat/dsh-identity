@@ -3,294 +3,343 @@
     "group": "角色",
     "name": "Dafeiyu_v1.safetensors",
     "label": "大肥鱼本体",
-    "desc": "18 张设定图训的，画她自己最像（SD1.5）"
+    "desc": "18 张设定图训的，画她自己最像（SD1.5）",
+    "arch": "sd15"
   },
   {
     "group": "角色",
     "name": "Tifa-L-800_000003200.safetensors",
     "label": "蒂法",
-    "desc": "FF7 蒂法，Krea2 上能直接叠"
+    "desc": "FF7 蒂法，Krea2 上能直接叠",
+    "arch": "krea2"
   },
   {
     "group": "角色",
     "name": "Krea_2_Xiao Xi_epoch_10.safetensors",
     "label": "小希",
-    "desc": "Krea2 人物 LoRA，偏幼态，慎用"
+    "desc": "Krea2 人物 LoRA，偏幼态，慎用",
+    "arch": "krea2"
   },
   {
     "group": "角色",
     "label": "Anything2Real V3",
     "desc": "K2 系，挂 K2 底模；没实测",
-    "name": "Krea2_Anything2RealCharacters-V3.safetensors"
+    "name": "Krea2_Anything2RealCharacters-V3.safetensors",
+    "arch": "krea2"
   },
   {
     "group": "画质 / 质感",
     "name": "Hyperrealistic_v6_krea2.safetensors",
     "label": "超写实 v6",
-    "desc": "皮肤毛孔级细节，脸部特写最猛"
+    "desc": "皮肤毛孔级细节，脸部特写最猛",
+    "arch": "krea2"
   },
   {
     "group": "画质 / 质感",
     "name": "RealisticSnapshotKrea2.safetensors",
     "label": "写实快照",
-    "desc": "像随手拍的照片，柔光人像好用"
+    "desc": "像随手拍的照片，柔光人像好用",
+    "arch": "krea2"
   },
   {
     "group": "画质 / 质感",
     "name": "getphatKrea2RealityHardcoreLITE.safetensors",
     "label": "硬核写实 LITE",
-    "desc": "对比更强、光线更硬，别拉满"
+    "desc": "对比更强、光线更硬，别拉满",
+    "arch": "krea2"
   },
   {
     "group": "画质 / 质感",
     "label": "photoreal epoch 10e9",
     "desc": "K2 系，挂 K2 底模；没实测",
-    "name": "photoreal_epoch_10e9.safetensors"
+    "name": "photoreal_epoch_10e9.safetensors",
+    "arch": "krea2"
   },
   {
     "group": "画质 / 质感",
     "label": "snofs photoSlider14B",
     "desc": "K2 系，挂 K2 底模；没实测",
-    "name": "snofs_photoSlider14B.safetensors"
+    "name": "snofs_photoSlider14B.safetensors",
+    "arch": "krea2"
   },
   {
     "group": "画质 / 质感",
     "name": "Krea-2-Turbo-Projector-Scale-LoRA-Diffusers.safetensors",
     "label": "Turbo 投影缩放",
-    "desc": "修 Turbo 底模的质感，日常挂着也不亏"
+    "desc": "修 Turbo 底模的质感，日常挂着也不亏",
+    "arch": "unknown"
   },
   {
     "group": "风格",
     "name": "MossMythD4rkL1nes.safetensors",
     "label": "暗黑线稿",
-    "desc": "深色高对比，线条重"
+    "desc": "深色高对比，线条重",
+    "arch": "zimage"
   },
   {
     "group": "风格",
     "name": "krea2 edit Anime to Real_000001500.safetensors",
     "label": "动漫转真人",
-    "desc": "把二次元构图翻成真人，图生图绝配"
+    "desc": "把二次元构图翻成真人，图生图绝配",
+    "arch": "krea2"
   },
   {
     "group": "风格",
     "name": "Chinese style.safetensors",
     "label": "国风",
-    "desc": "工笔/国画那路子，配古风描述"
+    "desc": "工笔/国画那路子，配古风描述",
+    "arch": "unknown"
   },
   {
     "group": "风格",
     "name": "innievag.safetensors",
     "label": "K2 插画感",
-    "desc": "厚涂一点，适合海报"
+    "desc": "厚涂一点，适合海报",
+    "arch": "sd15"
   },
   {
     "group": "风格",
     "name": "KNP_000003000.safetensors",
     "label": "K2 动漫",
-    "desc": "干净线稿 + 赛璐璐，立绘最好用"
+    "desc": "干净线稿 + 赛璐璐，立绘最好用",
+    "arch": "krea2"
   },
   {
     "group": "风格",
     "label": "Krea2 TextFusion Refusal Reduction",
     "desc": "K2 系，挂 K2 底模；没实测",
-    "name": "Krea2_TextFusion_Refusal_Reduction.safetensors"
+    "name": "Krea2_TextFusion_Refusal_Reduction.safetensors",
+    "arch": "krea2"
   },
   {
     "group": "风格",
     "label": "RadianceChrome v1.0",
     "desc": "K2 系，挂 K2 底模；没实测",
-    "name": "Krea2Turbo_RadianceChromeVoluptuous_v1.0.safetensors"
+    "name": "Krea2Turbo_RadianceChromeVoluptuous_v1.0.safetensors",
+    "arch": "krea2"
   },
   {
     "group": "风格",
     "label": "zy Cinematic Shot K2",
     "desc": "K2 系，挂 K2 底模；没实测",
-    "name": "zy_Cinematic_Shot_K2.safetensors"
+    "name": "zy_Cinematic_Shot_K2.safetensors",
+    "arch": "krea2"
   },
   {
     "group": "身体 / 细节",
     "label": "背后视角 · 胸部",
     "desc": "从背后看胸部的构图；K2 系，实测能挂（breasts-view-from-behind_Krea2_V1.0）",
-    "name": "breasts-view-from-behind_Krea2_V1.0.safetensors"
+    "name": "breasts-view-from-behind_Krea2_V1.0.safetensors",
+    "arch": "krea2"
   },
   {
     "group": "身体 / 细节",
     "name": "hair_length_krea2_loraholic.safetensors",
     "label": "发长",
-    "desc": "负强度变短、正强度变长"
+    "desc": "负强度变短、正强度变长",
+    "arch": "krea2"
   },
   {
     "group": "身体 / 细节",
     "name": "bodyFIT_Krea2_FINAL_LoRA.safetensors",
     "label": "体态",
-    "desc": "身形曲线，强度 0.6-0.8，太高会走形"
+    "desc": "身形曲线，强度 0.6-0.8，太高会走形",
+    "arch": "krea2"
   },
   {
     "group": "身体 / 细节",
     "name": "ass_v2_krea2_loraholic.safetensors",
     "label": "臀线",
-    "desc": "侧面/背面构图才有用"
+    "desc": "侧面/背面构图才有用",
+    "arch": "krea2"
   },
   {
     "group": "身体 / 细节",
     "name": "breast_size_v2_krea2_loraholic.safetensors",
     "label": "胸部尺寸",
-    "desc": "0.4-0.6 就够，别贪"
+    "desc": "0.4-0.6 就够，别贪",
+    "arch": "krea2"
   },
   {
     "group": "身体 / 细节",
     "label": "roundassv11 krea bf16",
     "desc": "K2 系，挂 K2 底模；没实测",
-    "name": "roundassv11_krea_bf16.safetensors"
+    "name": "roundassv11_krea_bf16.safetensors",
+    "arch": "krea2"
   },
   {
     "group": "身体 / 细节",
     "label": "TeeKays XXL 滑雪装",
     "desc": "K2 系，挂 K2 底模；没实测",
-    "name": "TeeKaysTittyTime_SkiSlopeTiddies_SteepSlopeTiddies_XXL_Clothed_Kr2.safetensors"
+    "name": "TeeKaysTittyTime_SkiSlopeTiddies_SteepSlopeTiddies_XXL_Clothed_Kr2.safetensors",
+    "arch": "krea2"
   },
   {
     "group": "NSFW（默认关）",
     "label": "HMMasturbationV1",
     "desc": "K2 系，挂 K2 底模；没实测",
-    "name": "HMMasturbationV1.safetensors"
+    "name": "HMMasturbationV1.safetensors",
+    "arch": "krea2"
   },
   {
     "group": "NSFW（默认关）",
     "label": "HMNSFW AIO V2.5",
     "desc": "K2 系，挂 K2 底模；没实测",
-    "name": "HMNSFW-AIO-V2.5.safetensors"
+    "name": "HMNSFW-AIO-V2.5.safetensors",
+    "arch": "unknown"
   },
   {
     "group": "NSFW（默认关）",
     "label": "krea2 better pussy poses v4.1",
     "desc": "K2 系，挂 K2 底模；没实测",
-    "name": "krea2_better_pussy_poses_v4.1.safetensors"
+    "name": "krea2_better_pussy_poses_v4.1.safetensors",
+    "arch": "krea2"
   },
   {
     "group": "NSFW（默认关）",
     "label": "Krea2 HMNSFW AIO",
     "desc": "K2 系，挂 K2 底模；没实测",
-    "name": "Krea2_HMNSFW_AIO.safetensors"
+    "name": "Krea2_HMNSFW_AIO.safetensors",
+    "arch": "krea2"
   },
   {
     "group": "NSFW（默认关）",
     "label": "Krea2 NSFW+",
     "desc": "K2 系，挂 K2 底模；没实测",
-    "name": "Krea2 NSFW+.safetensors"
+    "name": "Krea2 NSFW+.safetensors",
+    "arch": "krea2"
   },
   {
     "group": "NSFW（默认关）",
     "label": "krea2 nud3",
     "desc": "K2 系，挂 K2 底模；没实测",
-    "name": "krea2_nud3.safetensors"
+    "name": "krea2_nud3.safetensors",
+    "arch": "krea2"
   },
   {
     "group": "NSFW（默认关）",
     "label": "krea2 sex positions v1",
     "desc": "K2 系，挂 K2 底模；没实测",
-    "name": "krea2_sex_positions_v1.safetensors"
+    "name": "krea2_sex_positions_v1.safetensors",
+    "arch": "krea2"
   },
   {
     "group": "NSFW（默认关）",
     "label": "m99 8b krea2",
     "desc": "K2 系，挂 K2 底模；没实测",
-    "name": "m99_labiaplasty_pussy_8b_krea2.safetensors"
+    "name": "m99_labiaplasty_pussy_8b_krea2.safetensors",
+    "arch": "krea2"
   },
   {
     "group": "NSFW（默认关）",
     "label": "mons pubis krea2 loraholic",
     "desc": "K2 系，挂 K2 底模；没实测",
-    "name": "mons_pubis_krea2_loraholic.safetensors"
+    "name": "mons_pubis_krea2_loraholic.safetensors",
+    "arch": "krea2"
   },
   {
     "group": "NSFW（默认关）",
     "label": "mons pubis krea2 loraholic (1)",
     "desc": "K2 系，挂 K2 底模；没实测",
-    "name": "mons_pubis_krea2_loraholic (1).safetensors"
+    "name": "mons_pubis_krea2_loraholic (1).safetensors",
+    "arch": "krea2"
   },
   {
     "group": "NSFW（默认关）",
     "label": "MysticXXX KREA2 v3",
     "desc": "K2 系，挂 K2 底模；没实测",
-    "name": "MysticXXX_KREA2_v3.safetensors"
+    "name": "MysticXXX_KREA2_v3.safetensors",
+    "arch": "krea2"
   },
   {
     "group": "NSFW（默认关）",
     "label": "MysticXXX KREA2 v4",
     "desc": "K2 系，挂 K2 底模；没实测",
-    "name": "MysticXXX_KREA2_v4.safetensors"
+    "name": "MysticXXX_KREA2_v4.safetensors",
+    "arch": "krea2"
   },
   {
     "group": "NSFW（默认关）",
     "label": "NSFW 22 H e8",
     "desc": "结构像别的 DiT，架构没确认；没实测",
-    "name": "NSFW-22-H-e8.safetensors"
+    "name": "NSFW-22-H-e8.safetensors",
+    "arch": "unknown"
   },
   {
     "group": "NSFW（默认关）",
     "label": "wetness krea2 loraholic",
     "desc": "K2 系，挂 K2 底模；没实测",
-    "name": "wetness_krea2_loraholic.safetensors"
+    "name": "wetness_krea2_loraholic.safetensors",
+    "arch": "krea2"
   },
   {
     "group": "其它",
     "label": "krea2 Cc 天魔 身材",
     "desc": "K2 系，挂 K2 底模；没实测",
-    "name": "krea2-Cc-天魔-身材.safetensors"
+    "name": "krea2-Cc-天魔-身材.safetensors",
+    "arch": "krea2"
   },
   {
     "group": "其它",
     "label": "krea2 Cc风情万种 风格",
     "desc": "K2 系，挂 K2 底模；没实测",
-    "name": "krea2-Cc风情万种-风格.safetensors"
+    "name": "krea2-Cc风情万种-风格.safetensors",
+    "arch": "krea2"
   },
   {
     "group": "其它",
     "label": "NSS MOSS v2",
     "desc": "Z-Image 系 LoRA，实测挂 z_image_turbo 成功；名字含义不明（NSS/MOSS）（NSS_MOSS_v2）",
-    "name": "NSS_MOSS_v2.safetensors"
+    "name": "NSS_MOSS_v2.safetensors",
+    "arch": "zimage"
   },
   {
     "group": "其它",
     "label": "PSCowgirl",
     "desc": "SD1.5 系，挂 anything-v5；没实测",
-    "name": "PSCowgirl.safetensors"
+    "name": "PSCowgirl.safetensors",
+    "arch": "sd15"
   },
   {
     "group": "其它",
     "label": "ri mix kv2krea 2",
     "desc": "K2 系，挂 K2 底模；没实测",
-    "name": "ri-mix-kv2krea-2.safetensors"
+    "name": "ri-mix-kv2krea-2.safetensors",
+    "arch": "krea2"
   },
   {
     "group": "其它",
     "label": "snofs krea v1",
     "desc": "K2 系，挂 K2 底模；没实测",
-    "name": "snofs_krea_v1.safetensors"
+    "name": "snofs_krea_v1.safetensors",
+    "arch": "krea2"
   },
   {
     "group": "其它",
     "label": "urbantechwear",
     "desc": "SD1.5 系，挂 anything-v5；没实测",
-    "name": "urbantechwear.safetensors"
+    "name": "urbantechwear.safetensors",
+    "arch": "sd15"
   },
   {
     "group": "其它",
     "label": "V1",
     "desc": "K2 系，挂 K2 底模；没实测",
-    "name": "V1.safetensors"
+    "name": "V1.safetensors",
+    "arch": "krea2"
   },
   {
     "group": "其它",
     "label": "yijinggufeng",
     "desc": "K2 系，挂 K2 底模；没实测",
-    "name": "yijinggufeng.safetensors"
+    "name": "yijinggufeng.safetensors",
+    "arch": "krea2"
   },
   {
     "group": "NSFW（默认关）",
     "name": "__nsfw__",
     "label": "还有 20 多个 NSFW 类",
-    "desc": "不逐条列；要主人在面板把「生图 · NSFW」打开才生效"
+    "desc": "不逐条列；要主人在面板把「生图 · NSFW」打开才生效",
+    "arch": ""
   }
 ]
