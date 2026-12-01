@@ -221,6 +221,69 @@
           "strength": 0.8
         }
       ]
+    },
+    "k2_anime": {
+      "label": "K2 动漫（干净线稿）",
+      "desc": "Krea2 底模 + 动漫风 LoRA（实测出的）",
+      "positive": "anime style, cel shading, clean lineart, 1girl, masterpiece, best quality",
+      "negative": "low quality, blurry, watermark, text, photorealistic",
+      "replaceNegative": true,
+      "steps": 8,
+      "cfg": 1,
+      "sampler": "er_sde",
+      "scheduler": "simple",
+      "width": 768,
+      "height": 1024,
+      "workflow": "krea2_txt2img.json",
+      "ckpt": "krea2TurboOfficialComfy_krea2TurboFp8.safetensors",
+      "lora": [
+        {
+          "name": "KNP_000003000.safetensors",
+          "strength": 0.9
+        }
+      ]
+    },
+    "k2_anime_v1": {
+      "label": "K2 动漫（柔和）",
+      "desc": "Krea2 底模 + 动漫风 LoRA（实测出的）",
+      "positive": "anime style, cel shading, clean lineart, 1girl, masterpiece, best quality",
+      "negative": "low quality, blurry, watermark, text, photorealistic",
+      "replaceNegative": true,
+      "steps": 8,
+      "cfg": 1,
+      "sampler": "er_sde",
+      "scheduler": "simple",
+      "width": 768,
+      "height": 1024,
+      "workflow": "krea2_txt2img.json",
+      "ckpt": "krea2TurboOfficialComfy_krea2TurboFp8.safetensors",
+      "lora": [
+        {
+          "name": "V1.safetensors",
+          "strength": 0.9
+        }
+      ]
+    },
+    "k2_anime_innie": {
+      "label": "K2 动漫（插画感）",
+      "desc": "Krea2 底模 + 动漫风 LoRA（实测出的）",
+      "positive": "anime style, cel shading, clean lineart, 1girl, masterpiece, best quality",
+      "negative": "low quality, blurry, watermark, text, photorealistic",
+      "replaceNegative": true,
+      "steps": 8,
+      "cfg": 1,
+      "sampler": "er_sde",
+      "scheduler": "simple",
+      "width": 768,
+      "height": 1024,
+      "workflow": "krea2_txt2img.json",
+      "ckpt": "krea2TurboOfficialComfy_krea2TurboFp8.safetensors",
+      "lora": [
+        {
+          "name": "innievag.safetensors",
+          "strength": 0.9
+        }
+      ]
     }
   }
 }
