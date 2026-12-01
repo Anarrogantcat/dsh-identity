@@ -109,6 +109,12 @@
   },
   {
     "group": "身体 / 细节",
+    "label": "背后视角 · 胸部",
+    "desc": "从背后看胸部的构图；K2 系，实测能挂（breasts-view-from-behind_Krea2_V1.0）",
+    "name": "breasts-view-from-behind_Krea2_V1.0.safetensors"
+  },
+  {
+    "group": "身体 / 细节",
     "name": "hair_length_krea2_loraholic.safetensors",
     "label": "发长",
     "desc": "负强度变短、正强度变长"
@@ -238,6 +244,12 @@
     "label": "krea2 Cc风情万种 风格",
     "desc": "K2 系，挂 K2 底模；没实测",
     "name": "krea2-Cc风情万种-风格.safetensors"
+  },
+  {
+    "group": "其它",
+    "label": "NSS MOSS v2",
+    "desc": "Z-Image 系 LoRA，实测挂 z_image_turbo 成功；名字含义不明（NSS/MOSS）（NSS_MOSS_v2）",
+    "name": "NSS_MOSS_v2.safetensors"
   },
   {
     "group": "其它",
