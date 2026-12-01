@@ -1,0 +1,158 @@
+[
+  {
+    "model": "krea2TurboOfficialComfy_krea2TurboFp8.safetensors",
+    "cells": [
+      {
+        "style": "krea2_cinematic",
+        "ok": true,
+        "file": "docs/matrix/0-krea2_cinematic.png",
+        "bytes": 1005934,
+        "sec": 102
+      },
+      {
+        "style": "krea2_guofeng",
+        "ok": true,
+        "file": "docs/matrix/0-krea2_guofeng.png",
+        "bytes": 993219,
+        "sec": 21
+      },
+      {
+        "style": "krea2_hyperreal",
+        "ok": true,
+        "file": "docs/matrix/0-krea2_hyperreal.png",
+        "bytes": 780901,
+        "sec": 21
+      }
+    ]
+  },
+  {
+    "model": "lustify-v10-krea-turbo-fp8.safetensors",
+    "cells": [
+      {
+        "style": "krea2_cinematic",
+        "ok": true,
+        "file": "docs/matrix/1-krea2_cinematic.png",
+        "bytes": 992290,
+        "sec": 30
+      },
+      {
+        "style": "krea2_guofeng",
+        "ok": true,
+        "file": "docs/matrix/1-krea2_guofeng.png",
+        "bytes": 1006543,
+        "sec": 29
+      },
+      {
+        "style": "krea2_hyperreal",
+        "ok": true,
+        "file": "docs/matrix/1-krea2_hyperreal.png",
+        "bytes": 904490,
+        "sec": 25
+      }
+    ]
+  },
+  {
+    "model": "krea2_turbo_fp8_scaled.safetensors",
+    "cells": [
+      {
+        "style": "krea2_cinematic",
+        "ok": true,
+        "file": "docs/matrix/2-krea2_cinematic.png",
+        "bytes": 1005919,
+        "sec": 23
+      },
+      {
+        "style": "krea2_guofeng",
+        "ok": true,
+        "file": "docs/matrix/2-krea2_guofeng.png",
+        "bytes": 993204,
+        "sec": 20
+      },
+      {
+        "style": "krea2_hyperreal",
+        "ok": true,
+        "file": "docs/matrix/2-krea2_hyperreal.png",
+        "bytes": 780886,
+        "sec": 23
+      }
+    ]
+  },
+  {
+    "model": "krea2_turbo_int8_convrot.safetensors",
+    "cells": [
+      {
+        "style": "krea2_cinematic",
+        "ok": true,
+        "file": "docs/matrix/3-krea2_cinematic.png",
+        "bytes": 1012963,
+        "sec": 18
+      },
+      {
+        "style": "krea2_guofeng",
+        "ok": true,
+        "file": "docs/matrix/3-krea2_guofeng.png",
+        "bytes": 1035306,
+        "sec": 14
+      },
+      {
+        "style": "krea2_hyperreal",
+        "ok": true,
+        "file": "docs/matrix/3-krea2_hyperreal.png",
+        "bytes": 785488,
+        "sec": 14
+      }
+    ]
+  },
+  {
+    "model": "red2craft23INT8INT4FP8_30Krea2.safetensors",
+    "cells": [
+      {
+        "style": "krea2_cinematic",
+        "ok": true,
+        "file": "docs/matrix/4-krea2_cinematic.png",
+        "bytes": 1117039,
+        "sec": 25
+      },
+      {
+        "style": "krea2_guofeng",
+        "ok": true,
+        "file": "docs/matrix/4-krea2_guofeng.png",
+        "bytes": 1117677,
+        "sec": 20
+      },
+      {
+        "style": "krea2_hyperreal",
+        "ok": true,
+        "file": "docs/matrix/4-krea2_hyperreal.png",
+        "bytes": 1047508,
+        "sec": 26
+      }
+    ]
+  },
+  {
+    "model": "redcraftHybridH3A2A_30Krea2.safetensors",
+    "cells": [
+      {
+        "style": "krea2_cinematic",
+        "ok": true,
+        "file": "docs/matrix/5-krea2_cinematic.png",
+        "bytes": 1117036,
+        "sec": 25
+      },
+      {
+        "style": "krea2_guofeng",
+        "ok": true,
+        "file": "docs/matrix/5-krea2_guofeng.png",
+        "bytes": 1117674,
+        "sec": 21
+      },
+      {
+        "style": "krea2_hyperreal",
+        "ok": true,
+        "file": "docs/matrix/5-krea2_hyperreal.png",
+        "bytes": 1047505,
+        "sec": 20
+      }
+    ]
+  }
+]

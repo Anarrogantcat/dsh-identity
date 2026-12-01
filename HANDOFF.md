@@ -66,6 +66,12 @@
 - **帮助卡有两张**：`#帮助` 是总卡（`helpCardData`）、`#画帮助` 是生图卡（`drawHelpData`）。加命令两边都要补，加完渲染出来看一眼别截断（`helpCardPath` 有内存缓存，宿主不重启看不到新总卡）
 - **`#画状态` 曾经是死命令**：算了额度直接 `return true`，一个字不发。改命令时看见 `case` 里只算不说就去补 `say`
 
+## 当前默认（2026-12-01 晚定）
+
+- 默认风格：`realistic_krea2`（写实 Krea2），默认底模：`lustify-v10-krea-turbo-fp8.safetensors`
+- 定的依据：6 个 K2 底模 × 3 个代表风格（电影感/古风/超写实 v6）各跑一张，lustify 三列都稳、皮肤质感最强；redcraftHybrid 在超写实那列脸型有崩
+- 对比图：`docs/matrix-sheet.png`；单张在 `docs/matrix/`（6 行 × 3 列，行序=官方/lustify/fp8_scaled/int8/red2craft/redcraftHybrid）
+- 改之前的配置备份：`settings.json.bak-before-k2default`
 ## 用户偏好（别忘）
 
 - 用户可见叫「**风格**」，不是「画风」
