@@ -112,6 +112,115 @@
           "strength": 0.85
         }
       ]
+    },
+    "krea2_cinematic": {
+      "label": "电影感",
+      "desc": "Krea2 写实底模 + 指定 LoRA",
+      "positive": "cinematic photo, dramatic lighting, film grain, anamorphic lens, shallow depth of field, photorealistic",
+      "negative": "low quality, blurry, deformed hands, extra digits, watermark, text, cartoon",
+      "replaceNegative": true,
+      "steps": 8,
+      "cfg": 1,
+      "sampler": "er_sde",
+      "scheduler": "simple",
+      "width": 768,
+      "height": 1024,
+      "workflow": "krea2_txt2img.json",
+      "ckpt": "krea2TurboOfficialComfy_krea2TurboFp8.safetensors",
+      "lora": [
+        {
+          "name": "zy_Cinematic_Shot_K2.safetensors",
+          "strength": 0.9
+        },
+        {
+          "name": "RealisticSnapshotKrea2.safetensors",
+          "strength": 0.5
+        }
+      ]
+    },
+    "krea2_anim2real": {
+      "label": "动漫转真人",
+      "desc": "Krea2 写实底模 + 指定 LoRA",
+      "positive": "anime to real, photorealistic person, natural skin",
+      "negative": "low quality, blurry, deformed hands, extra digits, watermark, text, cartoon",
+      "replaceNegative": true,
+      "steps": 8,
+      "cfg": 1,
+      "sampler": "er_sde",
+      "scheduler": "simple",
+      "width": 768,
+      "height": 1024,
+      "workflow": "krea2_txt2img.json",
+      "ckpt": "krea2TurboOfficialComfy_krea2TurboFp8.safetensors",
+      "lora": [
+        {
+          "name": "krea2 edit Anime to Real_000001500.safetensors",
+          "strength": 1
+        }
+      ]
+    },
+    "krea2_guofeng": {
+      "label": "古风",
+      "desc": "Krea2 写实底模 + 指定 LoRA",
+      "positive": "ancient chinese style, hanfu, ink wash atmosphere, photorealistic",
+      "negative": "low quality, blurry, deformed hands, extra digits, watermark, text, cartoon",
+      "replaceNegative": true,
+      "steps": 8,
+      "cfg": 1,
+      "sampler": "er_sde",
+      "scheduler": "simple",
+      "width": 768,
+      "height": 1024,
+      "workflow": "krea2_txt2img.json",
+      "ckpt": "krea2TurboOfficialComfy_krea2TurboFp8.safetensors",
+      "lora": [
+        {
+          "name": "yijinggufeng.safetensors",
+          "strength": 0.9
+        }
+      ]
+    },
+    "krea2_techwear": {
+      "label": "机能风",
+      "desc": "Krea2 写实底模 + 指定 LoRA",
+      "positive": "techwear outfit, urban street, photorealistic, cool tones",
+      "negative": "low quality, blurry, deformed hands, extra digits, watermark, text, cartoon",
+      "replaceNegative": true,
+      "steps": 8,
+      "cfg": 1,
+      "sampler": "er_sde",
+      "scheduler": "simple",
+      "width": 768,
+      "height": 1024,
+      "workflow": "krea2_txt2img.json",
+      "ckpt": "krea2TurboOfficialComfy_krea2TurboFp8.safetensors",
+      "lora": [
+        {
+          "name": "urbantechwear.safetensors",
+          "strength": 0.9
+        }
+      ]
+    },
+    "krea2_mystic": {
+      "label": "暗黑神秘",
+      "desc": "Krea2 写实底模 + 指定 LoRA",
+      "positive": "dark mystic atmosphere, moody lighting, photorealistic",
+      "negative": "low quality, blurry, deformed hands, extra digits, watermark, text, cartoon",
+      "replaceNegative": true,
+      "steps": 8,
+      "cfg": 1,
+      "sampler": "er_sde",
+      "scheduler": "simple",
+      "width": 768,
+      "height": 1024,
+      "workflow": "krea2_txt2img.json",
+      "ckpt": "krea2TurboOfficialComfy_krea2TurboFp8.safetensors",
+      "lora": [
+        {
+          "name": "MysticXXX_KREA2_v4.safetensors",
+          "strength": 0.8
+        }
+      ]
     }
   }
 }
