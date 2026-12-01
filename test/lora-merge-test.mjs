@@ -34,9 +34,9 @@ ok.push(['没名字的跳过', mergeLoras([M('', 0.5, 'krea2'), M('ok.safetensor
 // 7) 强度非法回落 0.7，超上限夹到 1.5
 // 单条测强度规则（两条以上会被总强度上限再缩一遍，测不准）
 const f1 = mergeLoras([M('n.safetensors', 0, 'krea2')], 'krea2')
-const f2 = mergeLoras([M('o.safetensors', 9, 'krea2')], 'krea2')
+const f2 = mergeLoras([M('o.safetensors', 99, 'krea2')], 'krea2')
 ok.push(['非法强度回落 0.7', f1.list[0].strength === 0.7])
-ok.push(['过高夹到 1.5', f2.list[0].strength === 1.5])
+ok.push(['过高夹到 8', f2.list[0].strength === 8])
 
 // 8) 真实 lora-notes 的架构表读得到
 const map = loadLoraArchMap({ fresh: true })
@@ -44,6 +44,12 @@ ok.push(['架构表有内容', map.size > 30])
 ok.push(['超写实 v6 标成 krea2', map.get('Hyperrealistic_v6_krea2.safetensors') === 'krea2'])
 ok.push(['NSS_MOSS 标成 zimage', map.get('NSS_MOSS_v2.safetensors') === 'zimage'])
 ok.push(['大肥鱼本体标成 sd15', map.get('Dafeiyu_v1.safetensors') === 'sd15'])
+
+// 9) 滑块类：负值保留、不吃总强度配额
+const sl = mergeLoras([M('zoom.safetensors', -5, 'krea2')], 'krea2')
+ok.push(['滑块负值保留', sl.list[0].strength === -5])
+const mix = mergeLoras([M('a.safetensors', 0.8, 'krea2'), M('b.safetensors', 0.8, 'krea2'), M('zoom.safetensors', -6, 'krea2')], 'krea2')
+ok.push(['滑块塞进组合也不炸', mix.list.length === 3 && mix.list.find((x) => x.name === 'zoom.safetensors').strength === -6])
 
 console.log('=== LoRA 合并测试 ===')
 let fail = 0
