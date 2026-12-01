@@ -462,6 +462,9 @@ body::after{
   background:repeating-linear-gradient(180deg, rgba(255,255,255,.025) 0 1px, transparent 1px 4px);
 }
 header,main{position:relative;z-index:1}
+/* main 有 z-index:1、footer 没有 → 固定底栏被正文压住，保存按钮亮着却点不动（issue #5）。
+   footer 自己抬层级，别再靠 DOM 顺序碰运气 */
+footer{position:fixed;z-index:30}
 header{
   background:linear-gradient(180deg, rgba(10,16,26,.92), rgba(10,16,26,.62));
   border-bottom:1px solid rgba(94,231,255,.16);
