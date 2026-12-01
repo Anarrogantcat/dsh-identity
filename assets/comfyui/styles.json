@@ -284,6 +284,27 @@
           "strength": 0.9
         }
       ]
+    },
+    "krea2_velvet_myth": {
+      "label": "天鹅绒神话",
+      "desc": "天鹅绒质感的神话奇幻风格（多架构通用 LoRA，这里配 Krea2）",
+      "positive": "velvet myth fantasy art, ornate fantasy costume, rich velvet texture, mythical atmosphere, dramatic rim light, intricate details, painterly, masterpiece",
+      "negative": "low quality, blurry, flat lighting, watermark, text, photo",
+      "replaceNegative": true,
+      "steps": 8,
+      "cfg": 1,
+      "sampler": "er_sde",
+      "scheduler": "simple",
+      "width": 768,
+      "height": 1024,
+      "workflow": "krea2_txt2img.json",
+      "ckpt": "krea2TurboOfficialComfy_krea2TurboFp8.safetensors",
+      "lora": [
+        {
+          "name": "MossMythD4rkL1nes.safetensors",
+          "strength": 0.9
+        }
+      ]
     }
   }
 }
