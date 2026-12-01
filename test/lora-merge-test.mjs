@@ -17,14 +17,14 @@ const c = mergeLoras([M('x.safetensors', 0.3, 'krea2'), M('x.safetensors', 0.8, 
 ok.push(['同名后者覆盖', c.list.length === 1 && c.list[0].strength === 0.8])
 
 // 4) 超 4 条截断
-const many = Array.from({ length: 10 }, (_, i) => M('m' + i + '.safetensors', 0.2, 'krea2'))
+const many = Array.from({ length: 11 }, (_, i) => M('m' + i + '.safetensors', 0.2, 'krea2'))
 const d = mergeLoras(many, 'krea2')
-ok.push(['最多 8 条', d.list.length === 8 && d.skipped.length === 2])
+ok.push(['最多 9 条', d.list.length === 9 && d.skipped.length === 2])
 
 // 5) 总强度超 2.0 等比缩
 const e = mergeLoras([M('p.safetensors', 1.0, 'krea2'), M('q.safetensors', 1.0, 'krea2'), M('r.safetensors', 1.0, 'krea2'), M('s.safetensors', 1.0, 'krea2'), M('t.safetensors', 1.0, 'krea2')], 'krea2')
 const total = e.list.reduce((s, x) => s + x.strength, 0)
-ok.push(['总强度压到 3.6 以内', total <= 3.62 && total > 3.0])
+ok.push(['总强度压到 4.0 以内', total <= 4.02 && total > 3.4])
 
 // 6) 空/坏输入不炸
 ok.push(['空数组', mergeLoras([], 'krea2').list.length === 0])
