@@ -345,9 +345,9 @@
   {
     "group": "其它",
     "label": "urbantechwear",
-    "desc": "SD1.5 系，挂 anything-v5；没实测",
+    "desc": "K2 系机能/街头科技风，挂 Krea2 底模（实测能挂）",
     "name": "urbantechwear.safetensors",
-    "arch": "sd15"
+    "arch": "krea2"
   },
   {
     "group": "其它",
