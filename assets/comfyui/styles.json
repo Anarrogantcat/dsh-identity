@@ -9,7 +9,8 @@
       "steps": 22,
       "cfg": 7,
       "sampler": "dpmpp_2m",
-      "scheduler": "karras"
+      "scheduler": "karras",
+      "ownBase": false
     },
     "watercolor": {
       "label": "水彩",
@@ -17,7 +18,8 @@
       "positive": "watercolor painting, soft washes, paper texture, pastel palette, delicate brushstrokes",
       "negative": "photorealistic, 3d render, hard edges, heavy black outline",
       "steps": 26,
-      "cfg": 6.5
+      "cfg": 6.5,
+      "ownBase": false
     },
     "pixel": {
       "label": "像素",
@@ -27,7 +29,8 @@
       "steps": 20,
       "cfg": 7,
       "width": 512,
-      "height": 512
+      "height": 512,
+      "ownBase": false
     },
     "flat": {
       "label": "扁平插画",
@@ -35,7 +38,8 @@
       "positive": "flat illustration, bold shapes, minimal shading, poster style, vector look",
       "negative": "photorealistic, detailed shading, 3d render",
       "steps": 20,
-      "cfg": 6.5
+      "cfg": 6.5,
+      "ownBase": false
     },
     "sketch": {
       "label": "铅笔线稿",
@@ -43,7 +47,8 @@
       "positive": "pencil sketch, monochrome, rough lines, hatching, sketchbook",
       "negative": "colorful, photorealistic, 3d render, digital painting",
       "steps": 18,
-      "cfg": 6
+      "cfg": 6,
+      "ownBase": false
     },
     "realistic": {
       "label": "写实",
@@ -56,7 +61,8 @@
       "scheduler": "simple",
       "width": 832,
       "height": 1024,
-      "workflow": "zimage_txt2img.json"
+      "workflow": "zimage_txt2img.json",
+      "ownBase": false
     },
     "realistic_nsfw": {
       "label": "写实（内容开关版）",
@@ -72,7 +78,8 @@
       "height": 1024,
       "workflow": "krea2_txt2img.json",
       "ckpt": "krea2_turbo_fp8_scaled.safetensors",
-      "hidden": true
+      "hidden": true,
+      "ownBase": false
     },
     "realistic_krea2": {
       "label": "写实 Krea2",
@@ -93,7 +100,8 @@
           "name": "RealisticSnapshotKrea2V2.safetensors",
           "strength": 1
         }
-      ]
+      ],
+      "ownBase": false
     },
     "dafeiyu": {
       "label": "大肥鱼本体",
@@ -113,7 +121,8 @@
           "name": "Dafeiyu_v1.safetensors",
           "strength": 0.85
         }
-      ]
+      ],
+      "ownBase": false
     },
     "krea2_cinematic": {
       "label": "电影感",
@@ -138,7 +147,8 @@
           "name": "RealisticSnapshotKrea2.safetensors",
           "strength": 0.5
         }
-      ]
+      ],
+      "ownBase": false
     },
     "krea2_anim2real": {
       "label": "动漫转真人",
@@ -159,7 +169,8 @@
           "name": "krea2 edit Anime to Real_000001500.safetensors",
           "strength": 1
         }
-      ]
+      ],
+      "ownBase": false
     },
     "krea2_guofeng": {
       "label": "古风",
@@ -180,7 +191,8 @@
           "name": "yijinggufeng.safetensors",
           "strength": 0.9
         }
-      ]
+      ],
+      "ownBase": false
     },
     "krea2_techwear": {
       "label": "机能风",
@@ -201,7 +213,8 @@
           "name": "urbantechwear.safetensors",
           "strength": 0.9
         }
-      ]
+      ],
+      "ownBase": false
     },
     "krea2_mystic": {
       "label": "暗黑神秘",
@@ -222,7 +235,8 @@
           "name": "MysticXXX_KREA2_v4.safetensors",
           "strength": 0.8
         }
-      ]
+      ],
+      "ownBase": false
     },
     "k2_anime": {
       "label": "K2 动漫（干净线稿）",
@@ -243,7 +257,8 @@
           "name": "KNP_000003000.safetensors",
           "strength": 0.9
         }
-      ]
+      ],
+      "ownBase": false
     },
     "k2_anime_v1": {
       "label": "K2 动漫（柔和）",
@@ -264,7 +279,8 @@
           "name": "V1.safetensors",
           "strength": 0.9
         }
-      ]
+      ],
+      "ownBase": false
     },
     "k2_anime_innie": {
       "label": "K2 动漫（插画感）",
@@ -285,7 +301,8 @@
           "name": "innievag.safetensors",
           "strength": 0.9
         }
-      ]
+      ],
+      "ownBase": false
     },
     "krea2_velvet_myth": {
       "label": "天鹅绒神话",
@@ -306,7 +323,8 @@
           "name": "MossMythD4rkL1nes.safetensors",
           "strength": 0.9
         }
-      ]
+      ],
+      "ownBase": false
     },
     "krea2_hyperreal": {
       "label": "超写实 v6",
@@ -327,7 +345,8 @@
           "name": "Hyperrealistic_v6_krea2.safetensors",
           "strength": 0.9
         }
-      ]
+      ],
+      "ownBase": false
     },
     "k2_anime_turbo": {
       "label": "K2 动漫（赛璐璐底模）",
@@ -343,7 +362,8 @@
       "scheduler": "beta",
       "width": 768,
       "height": 1024,
-      "nsfw": false
+      "nsfw": false,
+      "ownBase": true
     }
   }
 }
