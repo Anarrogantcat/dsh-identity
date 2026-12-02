@@ -22,3 +22,5 @@ docs/*.md
 !docs/README.md
 !docs/INSTALL.md
 docs/*.png
+
+HANDOVER.md
