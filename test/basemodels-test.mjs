@@ -76,7 +76,7 @@ ok.push(['cfg 与架构匹配', ARCHS.sd15.defaults.cfg > 1 && ARCHS.zimage.defa
 // 8) 展示用的小工具
 ok.push(['验过的标 verified', describeModel('anything-v5-PrtRE.safetensors').verified === true])
 ok.push(['没验过的标出来', describeModel('krea2_turbo_未验证.safetensors').verified === false])
-ok.push(['验过的四副 K2 都标了验证', ['krea2_turbo_fp8_scaled', 'krea2_turbo_int8_convrot', 'red2craft23INT8INT4FP8_30Krea2', 'redcraftHybridH3A2A_30Krea2'].every((n) => describeModel(n + '.safetensors').verified === true)])
+ok.push(['验过的 K2 都标了验证', ['krea2_turbo_fp8_scaled', 'krea2_turbo_anime_fp8_e4m3', 'VXP_Krea2_B031_INT8', 'Krea2RedMix3.0-fp8-scaled-ComfyUI', 'Krea2RedMix3.0-ComfyUI-nvfp4'].every((n) => describeModel(n + '.safetensors').verified === true)])
 ok.push(['长名字会截断', shortModelName('krea2TurboOfficialComfy_krea2TurboFp8.safetensors').length <= 28])
 
 // 9) 清单缓存：新鲜度说人话，缓存窗口别小于一小时（不然等于每次都查）
