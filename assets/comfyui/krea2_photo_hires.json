@@ -35,7 +35,7 @@
   },
   "869": {
     "inputs": {
-      "vae_name": "seedvr2_ema_vae_fp16.safetensors"
+      "vae_name": "qwen_image_vae.safetensors"
     },
     "class_type": "VAELoader",
     "_meta": {
