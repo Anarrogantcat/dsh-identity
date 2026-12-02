@@ -90,7 +90,7 @@
       "ckpt": "krea2_turbo_fp8_scaled.safetensors",
       "lora": [
         {
-          "name": "RealisticSnapshotKrea2.safetensors",
+          "name": "RealisticSnapshotKrea2V2.safetensors",
           "strength": 1
         }
       ]

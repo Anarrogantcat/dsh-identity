@@ -38,7 +38,7 @@
     "group": "画质 / 质感",
     "name": "RealisticSnapshotKrea2.safetensors",
     "label": "写实快照",
-    "desc": "像随手拍的照片，柔光人像好用",
+    "desc": "写实快照 V1（轻柔人像）；已被 V2 取代，留作对照",
     "arch": "krea2"
   },
   {
@@ -369,5 +369,12 @@
     "label": "还有 20 多个 NSFW 类",
     "desc": "不逐条列；要主人在面板把「生图 · NSFW」打开才生效",
     "arch": ""
+  },
+  {
+    "group": "画质 / 质感",
+    "name": "RealisticSnapshotKrea2V2.safetensors",
+    "label": "写实快照 V2",
+    "desc": "V1 的高 rank 版（1.49G vs 218M），皮肤颗粒和光线真实度明显更强，实测比 V1 更像照片",
+    "arch": "krea2"
   }
 ]
