@@ -328,6 +328,22 @@
           "strength": 0.9
         }
       ]
+    },
+    "k2_anime_turbo": {
+      "label": "K2 动漫（赛璐璐底模）",
+      "desc": "专用动漫底模 krea2_turbo_anime，平涂赛璐璐、干净线稿；这条会跳过写实系 LoRA",
+      "workflow": "krea2_txt2img.json",
+      "ckpt": "krea2_turbo_anime_fp8_e4m3.safetensors",
+      "lora": [],
+      "positive": "anime style, cel shading, flat color, clean lineart, 1girl, masterpiece, best quality",
+      "negative": "photorealistic, 3d render, realistic skin, harsh shadow, low quality, blurry, watermark, text",
+      "steps": 8,
+      "cfg": 1,
+      "sampler": "euler_ancestral",
+      "scheduler": "beta",
+      "width": 768,
+      "height": 1024,
+      "nsfw": false
     }
   }
 }
