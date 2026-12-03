@@ -146,6 +146,21 @@ const T = (n, c, e) => ok.push([n, !!c, e])
   T('预算被思考吃光时自动翻倍', r.text === '看到了' && calls === 2 && caps[1] > caps[0], { calls, caps })
 }
 
+// ⑩ 默认思考强度由配置驱动（面板 integration.reasoningEffort），不传就跟随
+{
+  const seen = []
+  const llm = { async *stream(req) { seen.push(req.reasoningEffort); yield { type: 'text-delta', text: 'ok' } } }
+  L.setDefaultReasoningEffort('high')
+  await L.callModel(llm, { provider: 'p', model: 'm', prompt: 'x' })
+  L.setDefaultReasoningEffort('none')
+  await L.callModel(llm, { provider: 'p', model: 'm', prompt: 'x' })
+  T('默认思考强度可切', seen[0] === 'high' && seen[1] === 'none', seen)
+  const before = L.getDefaultReasoningEffort()
+  L.setDefaultReasoningEffort('瞎写的值')
+  T('非法值不覆盖', L.getDefaultReasoningEffort() === before)
+  L.setDefaultReasoningEffort('high')
+}
+
 let bad = 0
 for (const [n, good, e] of ok) { if (good) console.log('OK  ' + n); else { bad++; console.log('FAIL ' + n + '  ' + JSON.stringify(e)) } }
 console.log(bad ? ('失败 ' + bad) : '全部通过')

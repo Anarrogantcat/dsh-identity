@@ -84,6 +84,7 @@ import { currentVersion, latestCached, checkLatest, applyUpdate, pluginDirOf, is
 import { compatReport } from './lib/compat.js'
 import { scheduleBrowserSweep } from './lib/cleanup.js'
 import { setAttachments } from './lib/vision.js'
+import { setDefaultReasoningEffort } from './lib/llmtext.js'
 
 export const name = 'qqbot-refine'
 export const inject = ['webServer']
@@ -651,6 +652,8 @@ export async function apply(ctx, config = {}) {
     logger.error?.('[qqbot-refine] 数据目录初始化失败，插件本次不启用：' + ((err && err.message) || err))
     return
   }
+  // 思考强度：所有模型调用统一的默认值，面板 integration.reasoningEffort 可调（默认 high）
+  try { setDefaultReasoningEffort(loadConfig()?.integration?.reasoningEffort) } catch { /* ignore */ }
   try { installProcessHooks(logger); logRun('boot') } catch { /* ignore */ }
   // 底模清单先热一次：ComfyUI 开着就趁现在记下来（6 小时缓存），之后「#底模」不用现查。
   // 没开也不影响启动，几秒后自己放弃；出图路径完全不碰这里。
@@ -850,6 +853,7 @@ export async function apply(ctx, config = {}) {
             if (!n) return sendJson(res, 400, { ok: false, error: '没有可应用的字段' })
           }
           saveConfig(cfg)
+    try { setDefaultReasoningEffort(loadConfig()?.integration?.reasoningEffort) } catch { /* ignore */ }
           sendJson(res, 200, { ok: true, saved: true })
         } catch (err) { sendJson(res, 400, { ok: false, error: String(err?.message ?? err) }) }
       },
@@ -937,6 +941,7 @@ export async function apply(ctx, config = {}) {
             for (const [k, v] of Object.entries(lv.patch)) setAt(nc, k, v)
             setAt(nc, "tools.permissionLevel", body.level)
             saveConfig(nc)
+    try { setDefaultReasoningEffort(loadConfig()?.integration?.reasoningEffort) } catch { /* ignore */ }
             return sendJson(res, 200, { ok: true, level: body.level, applied: lv.patch })
           }
           if (action === "permLevels") return sendJson(res, 200, { ok: true, levels: PERM_LEVELS, current: loadConfig().tools?.permissionLevel })
@@ -947,6 +952,7 @@ export async function apply(ctx, config = {}) {
             nc.frequency.chatGear = Number(body.gear)
             for (const [k, v] of Object.entries(gv)) if (k !== "name") nc.frequency[k] = v
             saveConfig(nc)
+    try { setDefaultReasoningEffort(loadConfig()?.integration?.reasoningEffort) } catch { /* ignore */ }
             return sendJson(res, 200, { ok: true, gear: Number(body.gear), applied: gv })
           }
           if (action === "bindNew") {
@@ -1036,6 +1042,7 @@ export async function apply(ctx, config = {}) {
             nc.stt.command = cmdLine
             nc.stt.enabled = true
             saveConfig(nc)
+    try { setDefaultReasoningEffort(loadConfig()?.integration?.reasoningEffort) } catch { /* ignore */ }
             return sendJson(res, 200, { ok: true, command: cmdLine })
           }
           if (action === "profileSeed") {
