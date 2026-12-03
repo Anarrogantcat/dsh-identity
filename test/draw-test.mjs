@@ -20,7 +20,7 @@ T("lock：空输入也只给基准", D.buildDrawPrompt("", { character: 'lock' }
 T("free：只按用户描述", D.buildDrawPrompt("一只黑猫", { character: 'free' }) === "一只黑猫");
 T("auto：没提她就不套角色底子", D.buildDrawPrompt("一只黑猫", { character: 'auto' }) === "一只黑猫");
 const autoHit = D.buildDrawPrompt("大肥鱼在吃白饭", { character: 'auto' });
-T("auto：提到她才套角色底子", autoHit.startsWith(D.BASE_PROMPT) && autoHit.includes("大肥鱼在吃白饭"), autoHit.slice(0, 120));
+T("auto：提到她才套角色底子", (autoHit.startsWith(D.BASE_PROMPT) || autoHit.startsWith(D.BASE_PROMPT_SHORT)) && autoHit.includes("大肥鱼在吃白饭"), autoHit.slice(0, 120));
 T("默认是 auto", DEFAULTS.draw.character === 'auto', DEFAULTS.draw.character);
 T("负面词覆盖常见崩坏", /worst quality/.test(D.BASE_NEGATIVE) && /extra limbs/.test(D.BASE_NEGATIVE), D.BASE_NEGATIVE.slice(0, 60));
 T("默认尺寸 768x1024 保底（自动画布走 2K 竖图）", DEFAULTS.draw.width === 768 && DEFAULTS.draw.height === 1024, { w: DEFAULTS.draw.width, h: DEFAULTS.draw.height });

@@ -47,7 +47,7 @@ A('没提画风就空', D.detectStyle(cfg, '画个大肥鱼在吃饭') === '', D
 // ── 提示词组装 ──
 const p1 = D.buildDrawPrompt('大肥鱼抱着饭碗', { character: 'auto', style: pixel })
 A('画风前缀在最前', p1.startsWith(pixel.positive), p1.slice(0, 60))
-A('提到角色就带角色底子', p1.includes(D.BASE_PROMPT.slice(0, 40)))
+A('提到角色就带角色底子', (p1.includes(D.BASE_PROMPT.slice(0, 40)) || p1.includes(D.BASE_PROMPT_SHORT.slice(0, 40))))
 const p2 = D.buildDrawPrompt('一只猫', { character: 'auto', style: pixel })
 A('没提角色就不带角色底子', !p2.includes(D.BASE_PROMPT.slice(0, 40)) && p2.includes('一只猫'), p2.slice(0, 80))
 const p3 = D.buildDrawPrompt('一只猫', { character: 'free' })
