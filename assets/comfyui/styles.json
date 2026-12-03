@@ -101,7 +101,8 @@
           "strength": 1
         }
       ],
-      "ownBase": false
+      "ownBase": false,
+      "positiveScene": "photorealistic, landscape photography, wide shot, natural light, sharp focus"
     },
     "dafeiyu": {
       "label": "大肥鱼本体",
