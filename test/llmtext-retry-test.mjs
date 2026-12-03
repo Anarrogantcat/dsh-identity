@@ -57,12 +57,26 @@ const busy = { type: 'finish', reason: { kind: 'error', failure: { message: 'Ser
   T('正常路径不重试', r.text === '嗯' && calls === 1, { calls })
 }
 
-// 4) max-tokens（不是 busy）不重试，避免无意义花钱
+// 4) 推理模型的思考过程也占输出 token：预算吃光时只有 max-tokens、正文为空。
+//    这种情况要翻倍预算再跑一次（只加一次），否则小预算会让功能静默失效。
+//    但正文已经有内容时不再重试，避免无意义花钱。
 {
   let calls = 0
   const llm = { async *stream() { calls++; yield { type: 'finish', reason: { kind: 'max-tokens' } } } }
   const r = await collectStream(llm, { provider: 'p', model: 'm', prompt: 'x', kind: 'test' })
-  T('max-tokens 不重试', calls === 1 && r.text === '', { calls })
+  T('max-tokens 空正文翻倍一次', calls === 2 && r.text === '', { calls })
+}
+{
+  let calls = 0
+  const llm = {
+    async *stream() {
+      calls++
+      yield { type: 'text-delta', text: '说到一半' }
+      yield { type: 'finish', reason: { kind: 'max-tokens' } }
+    },
+  }
+  const r = await collectStream(llm, { provider: 'p', model: 'm', prompt: 'x', kind: 'test' })
+  T('有正文时 max-tokens 不重试', calls === 1 && r.text === '说到一半', { calls })
 }
 
 // 5) provider 不支持 reasoningEffort: none → 去掉参数再试一次（别当模型失败）

@@ -129,6 +129,23 @@ const T = (n, c, e) => ok.push([n, !!c, e])
   T('思考过程不进正文', r.text === '答案' && r.reasoning === '我在想', { text: r.text, reasoning: r.reasoning })
 }
 
+// ⑨ 推理模型的思考也算输出 token：预算吃光时正文为空（finish=max-tokens），应自动翻倍再来一次
+{
+  const caps = []
+  let calls = 0
+  const llm = {
+    async *stream(req) {
+      calls++
+      caps.push(req.maxTokens)
+      if (calls === 1) { yield { type: 'finish', reason: { kind: 'max-tokens' } }; return }
+      yield { type: 'text-delta', text: '看到了' }
+      yield { type: 'finish', reason: { kind: 'stop' } }
+    },
+  }
+  const r = await L.callModel(llm, { provider: 'p', model: 'm', prompt: 'x', maxTokens: 200 })
+  T('预算被思考吃光时自动翻倍', r.text === '看到了' && calls === 2 && caps[1] > caps[0], { calls, caps })
+}
+
 let bad = 0
 for (const [n, good, e] of ok) { if (good) console.log('OK  ' + n); else { bad++; console.log('FAIL ' + n + '  ' + JSON.stringify(e)) } }
 console.log(bad ? ('失败 ' + bad) : '全部通过')
