@@ -83,6 +83,7 @@ import { PERM_LEVELS, levelOf } from './lib/permgear.js'
 import { currentVersion, latestCached, checkLatest, applyUpdate, pluginDirOf, isPnpmManaged, compareVersions, readCache } from './lib/update.js'
 import { compatReport } from './lib/compat.js'
 import { scheduleBrowserSweep } from './lib/cleanup.js'
+import { setAttachments } from './lib/vision.js'
 
 export const name = 'qqbot-refine'
 export const inject = ['webServer']
@@ -794,6 +795,11 @@ export async function apply(ctx, config = {}) {
   }
 
   ctx.inject?.(['llm'], (s) => { try { llmRef = s.llm } catch { /* ignore */ } })
+
+  // 看图要用宿主的附件服务：本地图片必须先存成 attachment 才能进多模态请求
+  ctx.inject?.(['attachments'], (s) => {
+    try { setAttachments(s.attachments) } catch { /* ignore */ }
+  })
 
   // 3) 面板
   const register = (scope) => {
