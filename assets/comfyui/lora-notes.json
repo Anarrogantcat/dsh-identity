@@ -376,5 +376,12 @@
     "label": "写实快照 V2",
     "desc": "V1 的高 rank 版（1.49G vs 218M），皮肤颗粒和光线真实度明显更强，实测比 V1 更像照片",
     "arch": "krea2"
+  },
+  {
+    "group": "角色",
+    "name": "aigirls_krea2 V1.safetensors",
+    "label": "AI娘合集（本鱼本体）",
+    "desc": "触发词 deepseek；01 鲸鱼娘（女仆装）/ 01B Q版冬装一 / 01C Q版冬装二（鲸鱼兜帽，本鱼本体）。合集靠触发词+外套特征词选人",
+    "arch": "krea2"
   }
 ]
