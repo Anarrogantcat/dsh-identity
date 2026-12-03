@@ -58,11 +58,15 @@ foreach ($f in $files) {
 $libSrc = Join-Path $src 'lib'
 $libDst = Join-Path $dst 'lib'
 if (Test-Path $libSrc) {
-  foreach ($item in Get-ChildItem $libSrc -File) {
-    $d = Join-Path $libDst $item.Name
+  # 递归：lib/channel-qq/ 这类子目录以前被漏掉，改了 gate.js 也只在本地生效
+  foreach ($item in Get-ChildItem $libSrc -Recurse -File) {
+    $rel = $item.FullName.Substring($libSrc.Length + 1)
+    $d = Join-Path $libDst $rel
+    $dDir = Split-Path $d -Parent
+    if (-not (Test-Path $dDir)) { $dDir; if (-not $WhatIf) { New-Item -ItemType Directory -Path $dDir -Force | Out-Null } }
     if (Test-SameFile $item.FullName $d) { continue }
     $changed++
-    Write-Host ("  ~ lib/" + $item.Name)
+    Write-Host ("  ~ lib/" + $rel)
     if (-not $WhatIf) { Copy-Item -Force $item.FullName $d }
   }
 }
